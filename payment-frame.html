@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Test Payment Frame</title>
+    <style>
+      :root {
+        color: #172026;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: #f5f8fa;
+      }
+
+      form {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      label {
+        display: grid;
+        gap: 4px;
+        color: #33424a;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      input {
+        border: 1px solid #bdc9cf;
+        border-radius: 6px;
+        font: inherit;
+        padding: 9px 10px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 6px;
+        background: #126b63;
+        color: white;
+        cursor: pointer;
+        font-weight: 800;
+        padding: 10px 12px;
+      }
+
+      .status {
+        border: 1px solid #c8d4d9;
+        border-radius: 6px;
+        background: white;
+        color: #475a63;
+        font-size: 12px;
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="payment-form">
+      <div class="status" id="payment-status">Use test card 4242 4242 4242 4242.</div>
+      <label>
+        Name on card
+        <input id="card-name" name="cardName" autocomplete="cc-name" required>
+      </label>
+      <label>
+        Card number
+        <input id="card-number" name="cardNumber" autocomplete="cc-number" inputmode="numeric" required>
+      </label>
+      <label>
+        Expiry
+        <input id="card-expiry" name="cardExpiry" placeholder="12/30" autocomplete="cc-exp" required>
+      </label>
+      <label>
+        CVC
+        <input id="card-cvc" name="cardCvc" autocomplete="cc-csc" inputmode="numeric" required>
+      </label>
+      <button type="submit">Authorize test payment</button>
+    </form>
+    <script>
+      document.getElementById("payment-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        document.getElementById("payment-status").textContent = "Payment authorized for QA checkout.";
+        window.parent.postMessage({
+          type: "commerceops:payment-complete",
+          details: {
+            provider: "iframe-test-payments",
+            last4: "4242"
+          }
+        }, "*");
+      });
+    </script>
+  </body>
+</html>

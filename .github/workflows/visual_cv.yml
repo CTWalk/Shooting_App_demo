@@ -1,0 +1,50 @@
+name: Visual CV
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.60.0-noble
+    timeout-minutes: 15
+    env:
+      DATABASE_URL: postgresql://commerceops:commerceops@postgres:5432/commerceops
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: commerceops
+          POSTGRES_USER: commerceops
+          POSTGRES_PASSWORD: commerceops
+        options: >-
+          --health-cmd "pg_isready -U commerceops -d commerceops"
+          --health-interval 2s --health-timeout 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python runtime
+        run: apt-get update && apt-get install -y python3 python3-venv
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: python3 -m venv .venv-ci
+      - run: .venv-ci/bin/python -m pip install -r e2e_test/requirements-test.txt
+      - run: npm run build
+      - name: Start app
+        run: npm start > app.log 2>&1 &
+      - run: .venv-ci/bin/python -m pytest e2e_test/visual_cv -q
+        env:
+          VISUAL_EVIDENCE_DIR: test-results/visual-cv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-cv-evidence
+          path: |
+            test-results/visual-cv
+            app.log
+          if-no-files-found: ignore

@@ -1,0 +1,3 @@
+failure-proof/logs/*.log -whitespace
+failure-proof/mutants/*.patch -whitespace
+*.bat -whitespace

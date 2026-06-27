@@ -1,0 +1,22 @@
+diff --git a/server.js b/server.js
+index 6004210..fed8123 100644
+--- a/server.js
++++ b/server.js
+@@ -131,16 +131,7 @@ async function requireRole(req, res, state, roles) {
+   }
+   const allowed = Array.isArray(roles) ? roles : [roles];
+   if (!allowed.includes(auth.user.role)) {
+-    logEvent(state, "auth_role_denied", {
+-      role: auth.user.role,
+-      route: req.headers["x-commerceops-route"] || "",
+-      entityType: "auth",
+-      entityId: auth.user.id,
+-      requiredRole: allowed.join(",")
+-    });
+-    await saveState(state);
+-    sendError(res, 403, "This account cannot perform that action.", state);
+-    return null;
++    return auth;
+   }
+   return auth;
+ }

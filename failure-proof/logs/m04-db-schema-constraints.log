@@ -1,0 +1,41 @@
+ Network shooting_app_default Creating 
+ Network shooting_app_default Created 
+ Volume shooting_app_commerceops-postgres Creating 
+ Volume shooting_app_commerceops-postgres Created 
+ Container shooting_app-postgres-1 Creating 
+ Container shooting_app-postgres-1 Created 
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== DB validation ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=3470534744
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 7 items / 5 deselected / 2 selected
+
+e2e_test/db/test_database.py::test_relational_constraints_reject_invalid_rows FAILED [ 50%]
+e2e_test/db/test_database.py::test_constraints_rollback_invalid_stock FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_relational_constraints_reject_invalid_rows ________________
+e2e_test/db/test_database.py:117: in test_relational_constraints_reject_invalid_rows
+    with pytest.raises(psycopg.errors.ForeignKeyViolation):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ForeignKeyViolation
+___________________ test_constraints_rollback_invalid_stock ____________________
+e2e_test/db/test_database.py:94: in test_constraints_rollback_invalid_stock
+    with pytest.raises(psycopg.errors.CheckViolation):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CheckViolation
+=========================== short test summary info ============================
+FAILED e2e_test/db/test_database.py::test_relational_constraints_reject_invalid_rows
+FAILED e2e_test/db/test_database.py::test_constraints_rollback_invalid_stock
+======================= 2 failed, 5 deselected in 0.43s ========================
+
+FAILED (db)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 64488 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

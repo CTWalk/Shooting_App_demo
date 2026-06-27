@@ -1,0 +1,423 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== web: Playwright ==
+Node 20.19.5 is compatible with Angular 21.
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-BUVZXIM5.js    | main          | 343.44 kB |                86.17 kB
+styles-SESYYF2F.css | styles        |   9.40 kB |                 2.43 kB
+
+                    | Initial total | 352.84 kB |                88.61 kB
+
+Application bundle generation complete. [3.399 seconds] - 2026-06-27T08:01:47.774Z
+
+Output location: [source-repo]/dist/commerceops
+
+
+Running 17 tests using 1 worker
+
+[1A[2K[1/17] [chromium] › e2e_test/web/auth.logins.spec.ts:10:7 › Role Logins - Authentication and Session › SC-01: Login and Logout works for Customer @smoke
+[1A[2K  1) [chromium] › e2e_test/web/auth.logins.spec.ts:10:7 › Role Logins - Authentication and Session › SC-01: Login and Logout works for Customer @smoke 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      23 |
+      24 |     // Verify successful login navigation to /store
+    > 25 |     await expect(page).toHaveURL(/\/store/);
+         |                        ^
+      26 |     await snap('Customer_authenticated_on_store');
+      27 |
+      28 |     await expect(page.getByText('Logout')).toBeVisible();
+        at [source-repo]/e2e_test/web/auth.logins.spec.ts:25:24
+
+    Error Context: test-results/auth.logins-Role-Logins----8f75b-ut-works-for-Customer-smoke-chromium/error-context.md
+
+
+[1A[2K[2/17] [chromium] › e2e_test/web/auth.logins.spec.ts:37:7 › Role Logins - Authentication and Session › SC-02: Login and Logout works for Support
+[1A[2K  2) [chromium] › e2e_test/web/auth.logins.spec.ts:37:7 › Role Logins - Authentication and Session › SC-02: Login and Logout works for Support 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/support/[39m
+    Received string:  [31m"http://localhost:4173/#/access-denied"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/access-denied"[22m
+
+
+      50 |
+      51 |     // Verify successful login navigation to support queue (/support)
+    > 52 |     await expect(page).toHaveURL(/\/support/);
+         |                        ^
+      53 |     await snap('Support_authenticated_on_support_console');
+      54 |
+      55 |     await expect(page.getByText('Logout')).toBeVisible();
+        at [source-repo]/e2e_test/web/auth.logins.spec.ts:52:24
+
+    Error Context: test-results/auth.logins-Role-Logins----9b9bc-nd-Logout-works-for-Support-chromium/error-context.md
+
+
+[1A[2K[3/17] [chromium] › e2e_test/web/auth.logins.spec.ts:64:7 › Role Logins - Authentication and Session › SC-03: Login and Logout works for Operations
+[1A[2K  3) [chromium] › e2e_test/web/auth.logins.spec.ts:64:7 › Role Logins - Authentication and Session › SC-03: Login and Logout works for Operations 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/ops\/inventory/[39m
+    Received string:  [31m"http://localhost:4173/#/access-denied"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/access-denied"[22m
+
+
+      77 |
+      78 |     // Verify successful login navigation to inventory (/ops/inventory)
+    > 79 |     await expect(page).toHaveURL(/\/ops\/inventory/);
+         |                        ^
+      80 |     await snap('Operations_authenticated_on_inventory');
+      81 |
+      82 |     await expect(page.getByText('Logout')).toBeVisible();
+        at [source-repo]/e2e_test/web/auth.logins.spec.ts:79:24
+
+    Error Context: test-results/auth.logins-Role-Logins----ad4e3-Logout-works-for-Operations-chromium/error-context.md
+
+
+[1A[2K[4/17] [chromium] › e2e_test/web/frictions.spec.ts:11:7 › Commerce Frictions and Discrepancies › SC-09: WELCOME20 coupon shows positive toast but backend rejects discount
+[1A[2K  4) [chromium] › e2e_test/web/frictions.spec.ts:11:7 › Commerce Frictions and Discrepancies › SC-09: WELCOME20 coupon shows positive toast but backend rejects discount 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      21 |
+      22 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 23 |     await expect(page).toHaveURL(/\/store/);
+         |                        ^
+      24 |     await snap('Customer_authenticated_on_store');
+      25 |
+      26 |     // Open the product via a real click on the storefront card.
+        at [source-repo]/e2e_test/web/frictions.spec.ts:23:24
+
+    Error Context: test-results/frictions-Commerce-Frictio-55143-ut-backend-rejects-discount-chromium/error-context.md
+
+
+[1A[2K[5/17] [chromium] › e2e_test/web/frictions.spec.ts:60:7 › Commerce Frictions and Discrepancies › SC-10: Shipping quote delay is real and observable
+[1A[2K  5) [chromium] › e2e_test/web/frictions.spec.ts:60:7 › Commerce Frictions and Discrepancies › SC-10: Shipping quote delay is real and observable 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      70 |
+      71 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 72 |     await expect(page).toHaveURL(/\/store/);
+         |                        ^
+      73 |     await snap('Customer_authenticated_on_store');
+      74 |
+      75 |     // Open the product via a real click on the storefront card.
+        at [source-repo]/e2e_test/web/frictions.spec.ts:72:24
+
+    Error Context: test-results/frictions-Commerce-Frictio-472ed-elay-is-real-and-observable-chromium/error-context.md
+
+
+[1A[2K[6/17] [chromium] › e2e_test/web/frictions.spec.ts:116:7 › Commerce Frictions and Discrepancies › SC-11: Backend guards reject unavailable variant
+[1A[2K  6) [chromium] › e2e_test/web/frictions.spec.ts:116:7 › Commerce Frictions and Discrepancies › SC-11: Backend guards reject unavailable variant 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      126 |
+      127 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 128 |     await expect(page).toHaveURL(/\/store/);
+          |                        ^
+      129 |     await snap('Customer_authenticated_on_store');
+      130 |
+      131 |     // Use page.request (shares session cookie with the browser page) to hit the API directly
+        at [source-repo]/e2e_test/web/frictions.spec.ts:128:24
+
+    Error Context: test-results/frictions-Commerce-Frictio-dacfd--reject-unavailable-variant-chromium/error-context.md
+
+
+[1A[2K[7/17] [chromium] › e2e_test/web/journeys.spec.ts:11:7 › End to End Human Journeys › SC-12: A human tester can complete a checkout scenario & logs events @smoke
+[1A[2K  7) [chromium] › e2e_test/web/journeys.spec.ts:11:7 › End to End Human Journeys › SC-12: A human tester can complete a checkout scenario & logs events @smoke 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      21 |
+      22 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 23 |     await expect(page).toHaveURL(/\/store/);
+         |                        ^
+      24 |     await snap('Customer_authenticated_on_store');
+      25 |
+      26 |     // 2. Open product, select variant, then Add to Cart (button is disabled until a variant is chosen)
+        at [source-repo]/e2e_test/web/journeys.spec.ts:23:24
+
+    Error Context: test-results/journeys-End-to-End-Human--05459--scenario-logs-events-smoke-chromium/error-context.md
+
+
+[1A[2K[8/17] [chromium] › e2e_test/web/journeys.spec.ts:94:7 › End to End Human Journeys › SC-13: A support role can complete a refund flow
+[1A[2K  8) [chromium] › e2e_test/web/journeys.spec.ts:94:7 › End to End Human Journeys › SC-13: A support role can complete a refund flow 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/support/[39m
+    Received string:  [31m"http://localhost:4173/#/access-denied"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/access-denied"[22m
+
+
+      107 |
+      108 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 109 |     await expect(page).toHaveURL(/\/support/);
+          |                        ^
+      110 |     await snap('Support_authenticated_on_support_console');
+      111 |
+      112 |     // Support page auto-selects the first order (ORD-1001) from state.orders
+        at [source-repo]/e2e_test/web/journeys.spec.ts:109:24
+
+    Error Context: test-results/journeys-End-to-End-Human--9a6b0--can-complete-a-refund-flow-chromium/error-context.md
+
+
+[1A[2K[9/17] [chromium] › e2e_test/web/rbac.spec.ts:10:7 › Role-Based Access Control › SC-04: Route guards prevent wrong-role UI access
+[1A[2K  9) [chromium] › e2e_test/web/rbac.spec.ts:10:7 › Role-Based Access Control › SC-04: Route guards prevent wrong-role UI access 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      20 |
+      21 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 22 |     await expect(page).toHaveURL(/\/store/);
+         |                        ^
+      23 |     await snap('Customer_authenticated_on_store');
+      24 |
+      25 |     // Direct-URL access attempt: a customer has no nav link to /reports, so the
+        at [source-repo]/e2e_test/web/rbac.spec.ts:22:24
+
+    Error Context: test-results/rbac-Role-Based-Access-Con-bedf8-revent-wrong-role-UI-access-chromium/error-context.md
+
+
+[1A[2K[10/17] [chromium] › e2e_test/web/rbac.spec.ts:35:7 › Role-Based Access Control › SC-05: Backend API rejects bypassed API calls
+[1A[2K[11/17] [chromium] › e2e_test/web/structural.spec.ts:11:7 › Structural Traps Integrity › SC-06: Shadow DOM <size-picker> is a real Web Component with shadow root
+[1A[2K  10) [chromium] › e2e_test/web/structural.spec.ts:11:7 › Structural Traps Integrity › SC-06: Shadow DOM <size-picker> is a real Web Component with shadow root 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      21 |
+      22 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 23 |     await expect(page).toHaveURL(/\/store/);
+         |                        ^
+      24 |     await snap('Customer_authenticated_on_store');
+      25 |
+      26 |     // Navigate to the product the way a human would: click the storefront card.
+        at [source-repo]/e2e_test/web/structural.spec.ts:23:24
+
+    Error Context: test-results/structural-Structural-Trap-4c8f0--Component-with-shadow-root-chromium/error-context.md
+
+
+[1A[2K[12/17] [chromium] › e2e_test/web/structural.spec.ts:47:7 › Structural Traps Integrity › SC-07: Payment iframe is a real iframe with real form fields
+[1A[2K  11) [chromium] › e2e_test/web/structural.spec.ts:47:7 › Structural Traps Integrity › SC-07: Payment iframe is a real iframe with real form fields 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      57 |
+      58 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 59 |     await expect(page).toHaveURL(/\/store/);
+         |                        ^
+      60 |     await snap('Customer_authenticated_on_store');
+      61 |
+      62 |     // Open the product via a real click on the storefront card.
+        at [source-repo]/e2e_test/web/structural.spec.ts:59:24
+
+    Error Context: test-results/structural-Structural-Trap-66fb5-frame-with-real-form-fields-chromium/error-context.md
+
+
+[1A[2K[13/17] [chromium] › e2e_test/web/structural.spec.ts:96:7 › Structural Traps Integrity › SC-08: Canvas report renders real chart data that cannot be read from the DOM
+[1A[2K  12) [chromium] › e2e_test/web/structural.spec.ts:96:7 › Structural Traps Integrity › SC-08: Canvas report renders real chart data that cannot be read from the DOM 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/ops\/inventory/[39m
+    Received string:  [31m"http://localhost:4173/#/access-denied"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/access-denied"[22m
+
+
+      106 |
+      107 |     await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 108 |     await expect(page).toHaveURL(/\/ops\/inventory/);
+          |                        ^
+      109 |     await snap('Operations_authenticated_on_inventory');
+      110 |
+      111 |     // Navigate to Reports via the header nav link (human navigation)
+        at [source-repo]/e2e_test/web/structural.spec.ts:108:24
+
+    Error Context: test-results/structural-Structural-Trap-ef737-cannot-be-read-from-the-DOM-chromium/error-context.md
+
+
+[1A[2K[14/17] [chromium] › e2e_test/web/system.serve-build.spec.ts:9:7 › System Core Routing and State Determinism › SC-14: Angular 21 build output is served by server.js
+[1A[2K[15/17] [chromium] › e2e_test/web/system.serve-build.spec.ts:21:7 › System Core Routing and State Determinism › SC-15: POST /api/reset reliably restores seed state & GET /api/state is sufficient
+[1A[2K[16/17] [chromium] › e2e_test/web/testids.foundation.spec.ts:17:5 › @testids-foundation: every registry entry resolves on its owning screen
+[1A[2K  13) [chromium] › e2e_test/web/testids.foundation.spec.ts:17:5 › @testids-foundation: every registry entry resolves on its owning screen 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      12 |   await page.getByTestId(TEST_IDS.loginPassword).fill("commerce-demo");
+      13 |   await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 14 |   await expect(page).toHaveURL(route);
+         |                      ^
+      15 | }
+      16 |
+      17 | test("@testids-foundation: every registry entry resolves on its owning screen", async ({ page }) => {
+        at login ([source-repo]/e2e_test/web/testids.foundation.spec.ts:14:22)
+        at [source-repo]/e2e_test/web/testids.foundation.spec.ts:30:3
+
+    Error Context: test-results/testids.foundation--testid-c525a-solves-on-its-owning-screen-chromium/error-context.md
+
+
+[1A[2K[17/17] [chromium] › e2e_test/web/testids.foundation.spec.ts:119:5 › @shadow-testids: shadow picker and cart line use shared dynamic ids
+[1A[2K  14) [chromium] › e2e_test/web/testids.foundation.spec.ts:119:5 › @shadow-testids: shadow picker and cart line use shared dynamic ids 
+
+    Error: [2mexpect([22m[31mpage[39m[2m).[22mtoHaveURL[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Expected pattern: [32m/\/store/[39m
+    Received string:  [31m"http://localhost:4173/#/orders"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveURL" with timeout 5000ms[22m
+    [2m    2 × unexpected value "http://localhost:4173/#/login"[22m
+    [2m    12 × unexpected value "http://localhost:4173/#/orders"[22m
+
+
+      12 |   await page.getByTestId(TEST_IDS.loginPassword).fill("commerce-demo");
+      13 |   await page.getByTestId(TEST_IDS.loginSubmit).click();
+    > 14 |   await expect(page).toHaveURL(route);
+         |                      ^
+      15 | }
+      16 |
+      17 | test("@testids-foundation: every registry entry resolves on its owning screen", async ({ page }) => {
+        at login ([source-repo]/e2e_test/web/testids.foundation.spec.ts:14:22)
+        at [source-repo]/e2e_test/web/testids.foundation.spec.ts:121:3
+
+    Error Context: test-results/testids.foundation--shadow-e9f58-line-use-shared-dynamic-ids-chromium/error-context.md
+
+
+[1A[2K  14 failed
+    [chromium] › e2e_test/web/auth.logins.spec.ts:10:7 › Role Logins - Authentication and Session › SC-01: Login and Logout works for Customer @smoke 
+    [chromium] › e2e_test/web/auth.logins.spec.ts:37:7 › Role Logins - Authentication and Session › SC-02: Login and Logout works for Support 
+    [chromium] › e2e_test/web/auth.logins.spec.ts:64:7 › Role Logins - Authentication and Session › SC-03: Login and Logout works for Operations 
+    [chromium] › e2e_test/web/frictions.spec.ts:11:7 › Commerce Frictions and Discrepancies › SC-09: WELCOME20 coupon shows positive toast but backend rejects discount 
+    [chromium] › e2e_test/web/frictions.spec.ts:60:7 › Commerce Frictions and Discrepancies › SC-10: Shipping quote delay is real and observable 
+    [chromium] › e2e_test/web/frictions.spec.ts:116:7 › Commerce Frictions and Discrepancies › SC-11: Backend guards reject unavailable variant 
+    [chromium] › e2e_test/web/journeys.spec.ts:11:7 › End to End Human Journeys › SC-12: A human tester can complete a checkout scenario & logs events @smoke 
+    [chromium] › e2e_test/web/journeys.spec.ts:94:7 › End to End Human Journeys › SC-13: A support role can complete a refund flow 
+    [chromium] › e2e_test/web/rbac.spec.ts:10:7 › Role-Based Access Control › SC-04: Route guards prevent wrong-role UI access 
+    [chromium] › e2e_test/web/structural.spec.ts:11:7 › Structural Traps Integrity › SC-06: Shadow DOM <size-picker> is a real Web Component with shadow root 
+    [chromium] › e2e_test/web/structural.spec.ts:47:7 › Structural Traps Integrity › SC-07: Payment iframe is a real iframe with real form fields 
+    [chromium] › e2e_test/web/structural.spec.ts:96:7 › Structural Traps Integrity › SC-08: Canvas report renders real chart data that cannot be read from the DOM 
+    [chromium] › e2e_test/web/testids.foundation.spec.ts:17:5 › @testids-foundation: every registry entry resolves on its owning screen 
+    [chromium] › e2e_test/web/testids.foundation.spec.ts:119:5 › @shadow-testids: shadow picker and cart line use shared dynamic ids 
+  3 passed (1.4m)
+
+FAILED (web)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 83522 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

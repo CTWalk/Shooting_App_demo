@@ -1,0 +1,28 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== DB validation ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=3006534713
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 7 items / 6 deselected / 1 selected
+
+e2e_test/db/test_database.py::test_backend_requires_database_url FAILED  [100%]
+
+=================================== FAILURES ===================================
+______________________ test_backend_requires_database_url ______________________
+e2e_test/db/test_database.py:45: in test_backend_requires_database_url
+    assert result.returncode != 0
+E   AssertionError: assert 0 != 0
+E    +  where 0 = CompletedProcess(args=['node', 'server.js'], returncode=0, stdout='', stderr='DATABASE_URL is required. Run `docker compose up -d postgres` and set DATABASE_URL.\n').returncode
+=========================== short test summary info ============================
+FAILED e2e_test/db/test_database.py::test_backend_requires_database_url - Ass...
+======================= 1 failed, 6 deselected in 0.44s ========================
+
+FAILED (db)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 63086 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

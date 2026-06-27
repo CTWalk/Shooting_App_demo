@@ -1,0 +1,53 @@
+{
+  "name": "commerceops-qa-demo",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A backend-backed Angular e-commerce QA demo for E2E, API, visual, webhook, and notification testing.",
+  "scripts": {
+    "preflight": "node -e \"eval(require('fs').readFileSync('scripts/check-node.mjs','utf8'))\"",
+    "build": "npm run preflight && ng build",
+    "start": "node -e \"eval(require('fs').readFileSync('server.js','utf8'))\"",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:migrate": "node db.js migrate",
+    "db:reset": "node db.js reset",
+    "build:android": "npm run build && node scripts/set-api-base.mjs http://10.0.2.2:4173/api && cap sync android && cd android && ./gradlew assembleDebug",
+    "sync:ios": "npm run build && node scripts/set-api-base.mjs http://localhost:4173/api && cap sync ios",
+    "pretest:e2e": "npm run build",
+    "test:e2e": "playwright test --config=e2e_test/playwright.config.ts",
+    "test:e2e:report": "playwright show-report playwright-report/html",
+    "test:api": "./.venv/bin/python -m pytest e2e_test/api e2e_test/shared",
+    "test:visual": "./.venv/bin/python -m pytest e2e_test/visual_cv",
+    "test:all": "bash e2e_test/run-all.sh",
+    "check": "node -e \"const fs=require('fs'),cp=require('child_process'),files=['server.js','db.js']; for (const f of files) { const r=cp.spawnSync(process.execPath,['--check','-'],{input:fs.readFileSync(f,'utf8'),encoding:'utf8'}); if (r.stdout) process.stdout.write(r.stdout); if (r.stderr) process.stderr.write(r.stderr); if (r.status) process.exit(r.status); console.log(f+' ok'); }\" && npm run build"
+  },
+  "dependencies": {
+    "@angular/animations": "^21.0.0",
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/forms": "^21.0.0",
+    "@angular/platform-browser": "^21.0.0",
+    "@angular/router": "^21.0.0",
+    "pg": "^8.22.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "^0.16.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^21.0.0",
+    "@angular/cli": "^21.0.0",
+    "@angular/compiler-cli": "^21.0.0",
+    "@capacitor/android": "6.2.1",
+    "@capacitor/cli": "6.2.1",
+    "@capacitor/core": "6.2.1",
+    "@capacitor/ios": "6.2.1",
+    "@playwright/test": "1.60.0",
+    "@stoplight/spectral-cli": "6.16.0",
+    "appium": "2.19.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || ^24.0.0"
+  }
+}

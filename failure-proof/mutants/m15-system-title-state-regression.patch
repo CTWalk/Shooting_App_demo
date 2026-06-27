@@ -1,0 +1,29 @@
+diff --git a/server.js b/server.js
+index 6004210..156505e 100644
+--- a/server.js
++++ b/server.js
+@@ -509,7 +509,10 @@ async function handleApi(req, res, url) {
+   if (method === "GET" && pathname === "/api/state") {
+     const state = await loadState();
+     const auth = getSession(req, state);
+-    sendState(res, state, { user: safeUser(auth?.user) });
++    const sanitized = publicState(state);
++    sanitized.users = [];
++    sanitized.products = [];
++    sendJson(res, 200, { state: sanitized, user: safeUser(auth?.user) });
+     return true;
+   }
+ 
+diff --git a/src/index.html b/src/index.html
+index 81fd6a1..40ca367 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -2,7 +2,7 @@
+ <html lang="en">
+   <head>
+     <meta charset="utf-8">
+-    <title>CommerceOps QA Demo</title>
++    <title>CommerceOps</title>
+     <base href="/">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+     <script>window.__API_BASE__ = "/api";</script>

@@ -1,0 +1,865 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== Scope 2: API ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=2581035872
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 30 items
+
+e2e_test/api/test_business_rules.py::test_rbac_matrix[GET-/api/orders-None-customer] FAILED [  3%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/fulfillment-body14-customer] FAILED [  6%]
+e2e_test/api/test_business_rules.py::test_shipping_quote_transitions_without_fixed_sleep FAILED [ 10%]
+e2e_test/api/test_business_rules.py::test_failed_payment_refund_guard FAILED [ 13%]
+e2e_test/api/test_business_rules.py::test_welcome20_is_rejected_in_backend_truth FAILED [ 16%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders-body2-support] FAILED [ 20%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[PATCH-/api/inventory-body15-customer] FAILED [ 23%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[GET-/api/reports-None-customer] FAILED [ 26%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/shipping-quote-body8-support] FAILED [ 30%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[DELETE-/api/cart/items/missing-None-support] FAILED [ 33%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/return-request-body10-support] FAILED [ 36%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/cart/items-body3-support] FAILED [ 40%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/approve-return-None-customer] FAILED [ 43%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/payment-complete-body9-support] FAILED [ 46%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/refund-None-customer] FAILED [ 50%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/notes-body11-customer] FAILED [ 53%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/coupons/apply-body6-support] FAILED [ 56%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/start-body7-support] FAILED [ 60%]
+e2e_test/api/test_business_rules.py::test_inventory_zero_rejects_later_cart_add FAILED [ 63%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[PATCH-/api/cart/items/missing-body4-support] FAILED [ 66%]
+e2e_test/shared/test_harness.py::test_shared_harness FAILED              [ 70%]
+e2e_test/api/test_coverage_gaps.py::test_save10_rejected_below_threshold_then_applied_above FAILED [ 73%]
+e2e_test/api/test_coverage_gaps.py::test_similar_product_names_are_disambiguated FAILED [ 76%]
+e2e_test/api/test_coverage_gaps.py::test_cross_role_chain_ops_customer_support FAILED [ 80%]
+e2e_test/api/test_coverage_gaps.py::test_bulk15_is_ops_only_and_rejected_at_customer_checkout FAILED [ 83%]
+e2e_test/api/test_coverage_gaps.py::test_hazmat_express_blocked_then_standard_allowed FAILED [ 86%]
+e2e_test/api/test_coverage_gaps.py::test_hazmat_fulfillment_blocked_until_shipping_fixed FAILED [ 90%]
+e2e_test/api/test_coverage_gaps.py::test_freeship_removes_standard_shipping_only FAILED [ 93%]
+e2e_test/api/test_contract.py::test_openapi_live_covers_every_documented_route FAILED [ 96%]
+e2e_test/api/test_contract.py::test_contract_smoke PASSED                [100%]
+
+=================================== FAILURES ===================================
+_______________ test_rbac_matrix[GET-/api/orders-None-customer] ________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+___ test_rbac_matrix[POST-/api/orders/ORD-1001/fulfillment-body14-customer] ____
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_____________ test_shipping_quote_transitions_without_fixed_sleep ______________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:71: in test_shipping_quote_transitions_without_fixed_sleep
+    call(customer, "POST", "/api/cart/items", json={"productId": "summit-hydration-pack", "variant": "Default"})
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_______________________ test_failed_payment_refund_guard _______________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:59: in test_failed_payment_refund_guard
+    response = call(support, "POST", "/api/orders/ORD-1003/refund")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_________________ test_welcome20_is_rejected_in_backend_truth __________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:49: in test_welcome20_is_rejected_in_backend_truth
+    response = call(customer, "POST", "/api/coupons/apply", json={"code": "WELCOME20"})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_______________ test_rbac_matrix[POST-/api/orders-body2-support] _______________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+____________ test_rbac_matrix[PATCH-/api/inventory-body15-customer] ____________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_______________ test_rbac_matrix[GET-/api/reports-None-customer] _______________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+______ test_rbac_matrix[POST-/api/checkout/shipping-quote-body8-support] _______
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+________ test_rbac_matrix[DELETE-/api/cart/items/missing-None-support] _________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+__ test_rbac_matrix[POST-/api/orders/ORD-1001/return-request-body10-support] ___
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_____________ test_rbac_matrix[POST-/api/cart/items-body3-support] _____________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+___ test_rbac_matrix[POST-/api/orders/ORD-1001/approve-return-None-customer] ___
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_____ test_rbac_matrix[POST-/api/checkout/payment-complete-body9-support] ______
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_______ test_rbac_matrix[POST-/api/orders/ORD-1001/refund-None-customer] _______
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+______ test_rbac_matrix[POST-/api/orders/ORD-1001/notes-body11-customer] _______
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+___________ test_rbac_matrix[POST-/api/coupons/apply-body6-support] ____________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+___________ test_rbac_matrix[POST-/api/checkout/start-body7-support] ___________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+__________________ test_inventory_zero_rejects_later_cart_add __________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:104: in test_inventory_zero_rejects_later_cart_add
+    response = call(
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+________ test_rbac_matrix[PATCH-/api/cart/items/missing-body4-support] _________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:41: in test_rbac_matrix
+    response = call(login(wrong_role), method, path, json=body)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_____________________________ test_shared_harness ______________________________
+e2e_test/shared/test_harness.py:11: in test_shared_harness
+    assert "commerceops_session" in session.cookies
+E   AssertionError: assert 'commerceops_session' in <RequestsCookieJar[Cookie(version=0, name='commerceops_session_v2', value='sess-1782540457717-d66e4c15e6fa2-293251210851c', port=None, port_specified=False, domain='127.0.0.1', domain_specified=False, domain_initial_dot=False, path='/', path_specified=True, secure=False, expires=None, discard=True, comment=None, comment_url=None, rest={'HttpOnly': None, 'SameSite': 'Lax'}, rfc2109=False)]>
+E    +  where <RequestsCookieJar[Cookie(version=0, name='commerceops_session_v2', value='sess-1782540457717-d66e4c15e6fa2-293251210851c', port=None, port_specified=False, domain='127.0.0.1', domain_specified=False, domain_initial_dot=False, path='/', path_specified=True, secure=False, expires=None, discard=True, comment=None, comment_url=None, rest={'HttpOnly': None, 'SameSite': 'Lax'}, rfc2109=False)]> = <requests.sessions.Session object at 0x1099f03c0>.cookies
+___________ test_save10_rejected_below_threshold_then_applied_above ____________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:27: in test_save10_rejected_below_threshold_then_applied_above
+    call(customer, "POST", "/api/cart/items", json={"productId": "packable-rain-shell", "variant": "M"})
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_________________ test_similar_product_names_are_disambiguated _________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:110: in test_similar_product_names_are_disambiguated
+    call(customer, "POST", "/api/cart/items", json={"productId": "aerotrail-runner", "variant": "9"})
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+__________________ test_cross_role_chain_ops_customer_support __________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:128: in test_cross_role_chain_ops_customer_support
+    inventory = call(
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+__________ test_bulk15_is_ops_only_and_rejected_at_customer_checkout ___________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:56: in test_bulk15_is_ops_only_and_rejected_at_customer_checkout
+    call(customer, "POST", "/api/cart/items", json={"productId": "aerotrail-runner", "variant": "9"})
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+______________ test_hazmat_express_blocked_then_standard_allowed _______________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:67: in test_hazmat_express_blocked_then_standard_allowed
+    call(customer, "POST", "/api/cart/items", json={"productId": "lithium-camp-lantern", "variant": "Default"})
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_____________ test_hazmat_fulfillment_blocked_until_shipping_fixed _____________
+e2e_test/api/test_coverage_gaps.py:95: in test_hazmat_fulfillment_blocked_until_shipping_fixed
+    assert blocked.status_code == 409
+E   assert 401 == 409
+E    +  where 401 = <Response [401]>.status_code
+_________________ test_freeship_removes_standard_shipping_only _________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:42: in test_freeship_removes_standard_shipping_only
+    call(customer, "POST", "/api/cart/items", json={"productId": "packable-rain-shell", "variant": "M"})
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+_______________ test_openapi_live_covers_every_documented_route ________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:251: in _get_security
+    raise SecurityNotFound(schemes)
+E   openapi_core.templating.security.exceptions.SecurityNotFound: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_contract.py:31: in test_openapi_live_covers_every_documented_route
+    assert call(customer, "POST", "/api/coupons/apply", json={"code": "WELCOME20"}).status_code == 200
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:13: in validate_response
+    API.validate_request(RequestsOpenAPIRequest(response.request))
+.venv/lib/python3.14/site-packages/openapi_core/app.py:608: in validate_request
+    self.validate_apicall_request(request)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:710: in validate_apicall_request
+    self.request_validator.validate(request)
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:294: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/request/validators.py:113: in _iter_errors
+    self._get_security(request.parameters, operation)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:35: in wrapper
+    self._raise_error(exc, self.err_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.request.exceptions.SecurityValidationError: SecurityValidationError: Security not found. Schemes not valid for any requirement: [['sessionCookie']]
+=========================== short test summary info ============================
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[GET-/api/orders-None-customer]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/fulfillment-body14-customer]
+FAILED e2e_test/api/test_business_rules.py::test_shipping_quote_transitions_without_fixed_sleep
+FAILED e2e_test/api/test_business_rules.py::test_failed_payment_refund_guard
+FAILED e2e_test/api/test_business_rules.py::test_welcome20_is_rejected_in_backend_truth
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders-body2-support]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[PATCH-/api/inventory-body15-customer]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[GET-/api/reports-None-customer]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/shipping-quote-body8-support]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[DELETE-/api/cart/items/missing-None-support]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/return-request-body10-support]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/cart/items-body3-support]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/approve-return-None-customer]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/payment-complete-body9-support]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/refund-None-customer]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/notes-body11-customer]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/coupons/apply-body6-support]
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/start-body7-support]
+FAILED e2e_test/api/test_business_rules.py::test_inventory_zero_rejects_later_cart_add
+FAILED e2e_test/api/test_business_rules.py::test_rbac_matrix[PATCH-/api/cart/items/missing-body4-support]
+FAILED e2e_test/shared/test_harness.py::test_shared_harness - AssertionError:...
+FAILED e2e_test/api/test_coverage_gaps.py::test_save10_rejected_below_threshold_then_applied_above
+FAILED e2e_test/api/test_coverage_gaps.py::test_similar_product_names_are_disambiguated
+FAILED e2e_test/api/test_coverage_gaps.py::test_cross_role_chain_ops_customer_support
+FAILED e2e_test/api/test_coverage_gaps.py::test_bulk15_is_ops_only_and_rejected_at_customer_checkout
+FAILED e2e_test/api/test_coverage_gaps.py::test_hazmat_express_blocked_then_standard_allowed
+FAILED e2e_test/api/test_coverage_gaps.py::test_hazmat_fulfillment_blocked_until_shipping_fixed
+FAILED e2e_test/api/test_coverage_gaps.py::test_freeship_removes_standard_shipping_only
+FAILED e2e_test/api/test_contract.py::test_openapi_live_covers_every_documented_route
+========================= 29 failed, 1 passed in 3.38s =========================
+
+FAILED (api)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 59555 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

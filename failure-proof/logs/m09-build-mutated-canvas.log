@@ -1,0 +1,21 @@
+
+> commerceops-qa-demo@0.2.0 build
+> npm run preflight && ng build
+
+
+> commerceops-qa-demo@0.2.0 preflight
+> node -e "eval(require('fs').readFileSync('scripts/check-node.mjs','utf8'))"
+
+Node 20.19.5 is compatible with Angular 21.
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-LWJMGRUJ.js    | main          | 343.50 kB |                86.23 kB
+styles-SESYYF2F.css | styles        |   9.40 kB |                 2.43 kB
+
+                    | Initial total | 352.90 kB |                88.67 kB
+
+Application bundle generation complete. [2.929 seconds] - 2026-06-27T06:13:03.539Z
+
+Output location: [source-repo]/dist/commerceops
+

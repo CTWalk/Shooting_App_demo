@@ -1,0 +1,69 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== Scope 5: Notify ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=117019880
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 4 items
+
+e2e_test/notify/test_notify.py::test_receiver_rejects_bad_signature FAILED [ 25%]
+e2e_test/notify/test_notify.py::test_order_fans_out_exact_slack_and_telegram_messages FAILED [ 50%]
+e2e_test/notify/test_notify.py::test_refund_template FAILED              [ 75%]
+e2e_test/notify/test_notify.py::test_notify_targets_are_inert_when_unset FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_receiver_rejects_bad_signature ______________________
+e2e_test/notify/test_notify.py:54: in test_receiver_rejects_bad_signature
+    assert response.status_code == 401
+E   assert 200 == 401
+E    +  where 200 = <Response [200]>.status_code
+____________ test_order_fans_out_exact_slack_and_telegram_messages _____________
+e2e_test/notify/test_notify.py:61: in test_order_fans_out_exact_slack_and_telegram_messages
+    assert messages == [
+E   AssertionError: assert [{'path': '/s...as created'}}] == [{'path': '/s...al $114.43'}}]
+E     
+E     At index 0 diff: {'path': '/slack/webhook', 'headers': {'content-type': 'application/json', 'content-length': '37', 'host': '127.0.0.1:4176', 'connection': 'keep-alive'}, 'body': {'text': 'Order ORD-2001 was created'}} != {'path': '/slack/webhook', 'headers': {'content-type': 'application/json', 'content-length': '37', 'host': '127.0.0.1:4176', 'connection': 'keep-alive'}, 'body': {'text': '✅ Order ORD-2001 placed — total $114.43'}}
+E     
+E     Full diff:
+E       [
+E           {
+E               'path': '/slack/webhook',...
+E     
+E     ...Full output truncated (30 lines hidden), use '-vv' to show
+_____________________________ test_refund_template _____________________________
+e2e_test/notify/test_notify.py:77: in test_refund_template
+    assert messages[0]["body"]["text"] == expected
+E   AssertionError: assert 'Refund completed: ORD-1001' == '💸 Refund issued for ORD-1001'
+E     
+E     - 💸 Refund issued for ORD-1001
+E     + Refund completed: ORD-1001
+___________________ test_notify_targets_are_inert_when_unset ___________________
+e2e_test/notify/test_notify.py:107: in test_notify_targets_are_inert_when_unset
+    assert requests.get(f"{MOCK_URL}/__captured", timeout=2).json() == []
+E   AssertionError: assert [{'path': '/s...eated'}}, ...] == []
+E     
+E     Left contains 19 more items, first extra item: {'path': '/slack/webhook', 'headers': {'content-type': 'application/json', 'content-length': '38', 'host': '127.0.0.1:4176', 'connection': 'keep-alive'}, 'body': {'text': 'Order ORD-INERT was created'}}
+E     
+E     Full diff:
+E     - []
+E     + [
+E     +     {...
+E     
+E     ...Full output truncated (228 lines hidden), use '-vv' to show
+=========================== short test summary info ============================
+FAILED e2e_test/notify/test_notify.py::test_receiver_rejects_bad_signature - ...
+FAILED e2e_test/notify/test_notify.py::test_order_fans_out_exact_slack_and_telegram_messages
+FAILED e2e_test/notify/test_notify.py::test_refund_template - AssertionError:...
+FAILED e2e_test/notify/test_notify.py::test_notify_targets_are_inert_when_unset
+============================== 4 failed in 7.28s ===============================
+
+FAILED (notify)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 75741 Terminated: 15          node e2e_test/tools/mock-chat/index.js > /tmp/mock.log 2>&1
+e2e_test/run-all.sh: line 23: 75746 Terminated: 15          env NOTIFY_PORT=4175 WEBHOOK_OUT_SECRET=test-out-secret NOTIFY_SLACK_WEBHOOK=http://127.0.0.1:4176/slack/webhook NOTIFY_TELEGRAM_TOKEN=test-token NOTIFY_TELEGRAM_CHAT=test-chat NOTIFY_TELEGRAM_BASE_URL=http://127.0.0.1:4176 node notify/index.js > /tmp/notify.log 2>&1
+e2e_test/run-all.sh: line 23: 75755 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

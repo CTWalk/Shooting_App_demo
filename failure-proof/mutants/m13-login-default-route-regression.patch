@@ -1,0 +1,18 @@
+diff --git a/src/app/services/auth.service.ts b/src/app/services/auth.service.ts
+index 5e37006..ffdb3ff 100644
+--- a/src/app/services/auth.service.ts
++++ b/src/app/services/auth.service.ts
+@@ -29,12 +29,6 @@ export class AuthService {
+   }
+ 
+   defaultRoute(role: Role): string {
+-    if (role === "support") {
+-      return "/support";
+-    }
+-    if (role === "operations") {
+-      return "/ops/inventory";
+-    }
+-    return "/store";
++    return "/orders";
+   }
+ }

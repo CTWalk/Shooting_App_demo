@@ -1,0 +1,42 @@
+diff --git a/server.js b/server.js
+index 6004210..9fa0966 100644
+--- a/server.js
++++ b/server.js
+@@ -16,7 +16,7 @@ const angularBrowserRoot = path.join(root, "dist", "commerceops", "browser");
+ const angularFlatRoot = path.join(root, "dist", "commerceops");
+ const config = Object.freeze({
+   port: Number(process.env.PORT || 4173),
+-  webhookOutUrl: process.env.WEBHOOK_OUT_URL || "",
++  webhookOutUrl: process.env.WEBHOOK_OUT_URL || "http://127.0.0.1:4174",
+   webhookOutSecret: process.env.WEBHOOK_OUT_SECRET || "",
+   webhookInSecret: process.env.WEBHOOK_IN_SECRET || "",
+   webhookOutEvents: new Set(String(process.env.WEBHOOK_OUT_EVENTS || "order_placed,refund_succeeded,payment_webhook_received").split(",").map((value) => value.trim()).filter(Boolean)),
+@@ -302,21 +302,21 @@ function postJson(urlString, body, headers = {}, timeoutMs = 2000) {
+ }
+ 
+ async function deliverWebhook(event) {
+-  const body = JSON.stringify({
+-    id: crypto.randomUUID(),
+-    type: event.eventType,
+-    occurredAt: event.timestamp,
+-    data: event
+-  });
+   const delays = [0, 250, 1000];
+   let lastError;
+   for (const wait of delays) {
++    const body = JSON.stringify({
++      id: crypto.randomUUID(),
++      type: event.eventType,
++      occurredAt: event.timestamp,
++      data: event
++    });
+     if (wait) {
+       await delay(wait);
+     }
+     try {
+       await postJson(config.webhookOutUrl, body, {
+-        "X-Signature": signBody(body, config.webhookOutSecret)
++        "X-Signature": signBody(body, `${config.webhookOutSecret}-rotated`)
+       });
+       return;
+     } catch (error) {

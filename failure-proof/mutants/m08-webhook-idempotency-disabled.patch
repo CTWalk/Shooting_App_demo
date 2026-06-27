@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 6004210..2c34702 100644
+--- a/server.js
++++ b/server.js
+@@ -485,7 +485,7 @@ async function handleApi(req, res, url) {
+     }
+     const receipt = { eventId, orderRef, status, at: new Date().toISOString() };
+     state.webhookReceipts.push(receipt);
+-    if (state.webhookReceipts.slice(0, -1).some((item) => item.eventId === eventId)) {
++    if (false && state.webhookReceipts.slice(0, -1).some((item) => item.eventId === eventId)) {
+       await saveState(state);
+       sendJson(res, 200, { duplicate: true, state: publicState(state) });
+       return true;

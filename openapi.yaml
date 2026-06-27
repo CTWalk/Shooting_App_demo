@@ -1,0 +1,1126 @@
+openapi: 3.1.0
+info:
+  title: CommerceOps QA Demo API
+  version: 0.3.0
+  description: HTTP contract for the CommerceOps QA Demo.
+  license:
+    name: UNLICENSED
+servers:
+  - url: http://127.0.0.1:4173
+tags:
+  - name: Auth
+  - name: State
+  - name: Catalog
+  - name: Cart
+  - name: Checkout
+  - name: Orders
+  - name: Operations
+  - name: Webhooks
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Create a cookie-backed session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+            example:
+              email: customer@example.com
+              password: commerce-demo
+      responses:
+        "200":
+          description: Authenticated session and current state
+          headers:
+            Set-Cookie:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthEnvelope"
+        "401":
+          $ref: "#/components/responses/Error"
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      summary: Remove the current session
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+  /api/auth/session:
+    get:
+      tags: [Auth]
+      operationId: getSession
+      summary: Read the current session
+      responses:
+        "200":
+          description: Session status and current state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthEnvelope"
+  /api/state:
+    get:
+      tags: [State]
+      operationId: getState
+      summary: Read backend truth
+      responses:
+        "200":
+          description: Current public state and optional session user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StateEnvelope"
+  /api/reset:
+    post:
+      tags: [State]
+      operationId: resetState
+      summary: Restore seed state and clear the session
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+  /api/events:
+    get:
+      tags: [State]
+      operationId: listEvents
+      summary: Read the audit event log
+      responses:
+        "200":
+          description: Events and current state
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/StateEnvelope"
+                  - type: object
+                    required: [events]
+                    properties:
+                      events:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/EventItem"
+    post:
+      tags: [State]
+      operationId: logClientEvent
+      summary: Append a client-originated audit event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientEventRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+  /api/products:
+    get:
+      tags: [Catalog]
+      operationId: listProducts
+      summary: Read the product catalog
+      responses:
+        "200":
+          description: Products and current state
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/StateEnvelope"
+                  - type: object
+                    required: [products]
+                    properties:
+                      products:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Product"
+  /api/reports:
+    get:
+      tags: [Operations]
+      operationId: getReport
+      summary: Read report totals used by the canvas
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          description: Report totals and current state
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/StateEnvelope"
+                  - type: object
+                    required: [report]
+                    properties:
+                      report:
+                        $ref: "#/components/schemas/Report"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/orders:
+    get:
+      tags: [Orders]
+      operationId: searchOrders
+      summary: Search orders as support
+      security:
+        - sessionCookie: []
+      parameters:
+        - in: query
+          name: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Matching orders and current state
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/StateEnvelope"
+                  - type: object
+                    required: [orders]
+                    properties:
+                      orders:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Order"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+    post:
+      tags: [Orders]
+      operationId: placeOrder
+      summary: Place the current cart as an order
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutRequest"
+      responses:
+        "200":
+          description: Placed order and reset checkout state
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/StateEnvelope"
+                  - type: object
+                    required: [order]
+                    properties:
+                      order:
+                        $ref: "#/components/schemas/Order"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /api/cart/items:
+    post:
+      tags: [Cart]
+      operationId: addCartItem
+      summary: Add an available product variant to the cart
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, variant]
+              properties:
+                productId:
+                  type: string
+                variant:
+                  type: string
+                quantity:
+                  type: integer
+                  minimum: 1
+            example:
+              productId: aerotrail-runner
+              variant: "9"
+              quantity: 1
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /api/cart/items/{lineId}:
+    parameters:
+      - $ref: "#/components/parameters/LineId"
+    patch:
+      tags: [Cart]
+      operationId: updateCartItem
+      summary: Change a cart-line quantity
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity]
+              properties:
+                quantity:
+                  type: integer
+                  minimum: 0
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+    delete:
+      tags: [Cart]
+      operationId: removeCartItem
+      summary: Remove a cart line
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/coupons/apply:
+    post:
+      tags: [Cart]
+      operationId: applyCoupon
+      summary: Check and persist a coupon result
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code]
+              properties:
+                code:
+                  type: string
+            example:
+              code: WELCOME20
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/checkout/start:
+    post:
+      tags: [Checkout]
+      operationId: startCheckout
+      summary: Reset quote and payment readiness
+      security:
+        - sessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/checkout/shipping-quote:
+    post:
+      tags: [Checkout]
+      operationId: requestShippingQuote
+      summary: Resolve a delayed shipping quote
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutRequest"
+            example:
+              checkout:
+                addressName: QA Customer
+                addressLine: 1 Test Way
+                city: Taipei
+                shippingMethod: standard
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/checkout/payment-complete:
+    post:
+      tags: [Checkout]
+      operationId: completePaymentFrame
+      summary: Persist payment-frame completion
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/CheckoutRequest"
+                - type: object
+                  properties:
+                    payment:
+                      type: object
+                      additionalProperties: true
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/orders/{id}/return-request:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [Orders]
+      operationId: requestReturn
+      summary: Request a return for an eligible order
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason:
+                  type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /api/orders/{id}/notes:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [Orders]
+      operationId: addSupportNote
+      summary: Add a support note
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [note]
+              properties:
+                note:
+                  type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/orders/{id}/approve-return:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [Orders]
+      operationId: approveReturn
+      summary: Approve an eligible return
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /api/orders/{id}/refund:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [Orders]
+      operationId: refundOrder
+      summary: Refund an eligible paid order
+      security:
+        - sessionCookie: []
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /api/orders/{id}/fulfillment:
+    parameters:
+      - $ref: "#/components/parameters/OrderId"
+    post:
+      tags: [Operations]
+      operationId: updateFulfillment
+      summary: Pack, ship, or correct shipping for an order
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action:
+                  type: string
+                  enum: [packed, shipped, fix-shipping]
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /api/inventory:
+    patch:
+      tags: [Operations]
+      operationId: updateInventory
+      summary: Apply operations stock updates
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [updates]
+              properties:
+                updates:
+                  type: array
+                  items:
+                    type: object
+                    required: [productId, variant, quantity]
+                    properties:
+                      productId:
+                        type: string
+                      variant:
+                        type: string
+                      quantity:
+                        type: number
+            example:
+              updates:
+                - productId: aerotrail-runner
+                  variant: "9"
+                  quantity: 0
+      responses:
+        "200":
+          $ref: "#/components/responses/State"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+  /api/webhooks/payment:
+    post:
+      tags: [Webhooks]
+      operationId: receivePaymentWebhook
+      summary: Apply a signed payment-gateway callback
+      parameters:
+        - in: header
+          name: X-Signature
+          required: true
+          schema:
+            type: string
+            pattern: "^sha256=[0-9a-f]{64}$"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentWebhookRequest"
+            example:
+              eventId: evt-1001
+              orderRef: ORD-1003
+              status: paid
+      responses:
+        "200":
+          description: Event applied or accepted as a duplicate
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    required: [applied]
+                    properties:
+                      applied:
+                        const: true
+                  - type: object
+                    required: [duplicate]
+                    properties:
+                      duplicate:
+                        const: true
+        "400":
+          $ref: "#/components/responses/WebhookError"
+        "401":
+          $ref: "#/components/responses/WebhookError"
+        "404":
+          $ref: "#/components/responses/WebhookError"
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: commerceops_session
+  parameters:
+    LineId:
+      in: path
+      name: lineId
+      required: true
+      schema:
+        type: string
+    OrderId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+        pattern: "^ORD-[0-9]+$"
+  responses:
+    State:
+      description: Current public state
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/StateEnvelope"
+    Error:
+      description: Request rejected with backend truth
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    WebhookError:
+      description: Webhook rejected
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error:
+                type: string
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    ClientEventRequest:
+      type: object
+      required: [eventType]
+      properties:
+        eventType:
+          type: string
+        role:
+          type: string
+        route:
+          type: string
+        entityType:
+          type: string
+        entityId:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+    CheckoutRequest:
+      type: object
+      properties:
+        checkout:
+          $ref: "#/components/schemas/CheckoutInput"
+        addressName:
+          type: string
+        addressLine:
+          type: string
+        city:
+          type: string
+        shippingMethod:
+          type: string
+          enum: [standard, express]
+    CheckoutInput:
+      type: object
+      properties:
+        addressName:
+          type: string
+        addressLine:
+          type: string
+        city:
+          type: string
+        shippingMethod:
+          type: string
+          enum: [standard, express]
+    PaymentWebhookRequest:
+      type: object
+      required: [eventId, orderRef, status]
+      properties:
+        eventId:
+          type: string
+          minLength: 1
+        orderRef:
+          type: string
+          pattern: "^ORD-[0-9]+$"
+        status:
+          type: string
+          enum: [paid, failed]
+    StateEnvelope:
+      type: object
+      required: [state]
+      properties:
+        state:
+          $ref: "#/components/schemas/PublicState"
+        user:
+          oneOf:
+            - $ref: "#/components/schemas/User"
+            - type: "null"
+        authenticated:
+          type: boolean
+        message:
+          type: string
+    AuthEnvelope:
+      allOf:
+        - $ref: "#/components/schemas/StateEnvelope"
+        - type: object
+          required: [authenticated]
+          properties:
+            authenticated:
+              type: boolean
+            user:
+              oneOf:
+                - $ref: "#/components/schemas/User"
+                - type: "null"
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+        state:
+          $ref: "#/components/schemas/PublicState"
+    PublicState:
+      type: object
+      required:
+        - version
+        - nextOrderNumber
+        - users
+        - products
+        - coupons
+        - orders
+        - inventoryEvents
+        - cart
+        - coupon
+        - checkout
+        - events
+        - summaries
+      properties:
+        version:
+          type: integer
+        nextOrderNumber:
+          type: integer
+        users:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        coupons:
+          type: array
+          items:
+            $ref: "#/components/schemas/CouponDefinition"
+        orders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        inventoryEvents:
+          type: array
+          items:
+            $ref: "#/components/schemas/InventoryEvent"
+        cart:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartLine"
+        coupon:
+          oneOf:
+            - $ref: "#/components/schemas/CouponState"
+            - type: "null"
+        checkout:
+          $ref: "#/components/schemas/CheckoutState"
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/EventItem"
+        summaries:
+          type: object
+          required: [cart, checkout]
+          properties:
+            cart:
+              $ref: "#/components/schemas/Summary"
+            checkout:
+              $ref: "#/components/schemas/Summary"
+        webhookReceipts:
+          type: array
+          items:
+            $ref: "#/components/schemas/WebhookReceipt"
+    User:
+      type: object
+      required: [id, email, role, name]
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [customer, support, operations]
+        name:
+          type: string
+    Product:
+      type: object
+      required:
+        - id
+        - name
+        - category
+        - price
+        - description
+        - variants
+        - stockByVariant
+        - requiresSizePicker
+        - shippingClass
+        - isHazmat
+        - imageKind
+        - imageLabel
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        price:
+          type: number
+        description:
+          type: string
+        variants:
+          type: array
+          items:
+            type: string
+        stockByVariant:
+          type: object
+          additionalProperties:
+            type: number
+        requiresSizePicker:
+          type: boolean
+        shippingClass:
+          type: string
+          enum: [standard, bulky, hazmat]
+        isHazmat:
+          type: boolean
+        imageKind:
+          type: string
+        imageLabel:
+          type: string
+    CouponDefinition:
+      type: object
+      required:
+        - code
+        - label
+        - discountType
+        - discountValue
+        - minimumSubtotal
+        - validShippingMethods
+        - status
+      properties:
+        code:
+          type: string
+        label:
+          type: string
+        discountType:
+          type: string
+          enum: [percent, shipping]
+        discountValue:
+          type: number
+        minimumSubtotal:
+          type: number
+        validShippingMethods:
+          type: array
+          items:
+            type: string
+            enum: [standard, express]
+        status:
+          type: string
+    CouponState:
+      type: object
+      required: [code, status, reason]
+      properties:
+        code:
+          type: string
+        status:
+          type: string
+          enum: [applied, rejected]
+        reason:
+          type: string
+    CartLine:
+      type: object
+      required: [lineId, productId, variant, quantity]
+      properties:
+        lineId:
+          type: string
+        productId:
+          type: string
+        variant:
+          type: string
+        quantity:
+          type: integer
+    CheckoutState:
+      type: object
+      required:
+        - addressName
+        - addressLine
+        - city
+        - shippingMethod
+        - quoteStatus
+        - quoteValue
+        - paymentComplete
+      properties:
+        addressName:
+          type: string
+        addressLine:
+          type: string
+        city:
+          type: string
+        shippingMethod:
+          type: string
+          enum: [standard, express]
+        quoteStatus:
+          type: string
+          enum: [idle, pending, ready]
+        quoteValue:
+          type: [number, "null"]
+        paymentComplete:
+          type: boolean
+    Order:
+      type: object
+      required:
+        - id
+        - customerName
+        - email
+        - items
+        - subtotal
+        - discount
+        - shipping
+        - tax
+        - total
+        - status
+        - paymentStatus
+        - fulfillmentStatus
+        - returnStatus
+        - refundStatus
+        - shippingMethod
+        - supportNotes
+      properties:
+        id:
+          type: string
+        customerName:
+          type: string
+        email:
+          type: string
+          format: email
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+        subtotal:
+          type: number
+        discount:
+          type: number
+        shipping:
+          type: number
+        tax:
+          type: number
+        total:
+          type: number
+        status:
+          type: string
+        paymentStatus:
+          type: string
+          enum: [paid, failed]
+        fulfillmentStatus:
+          type: string
+        returnStatus:
+          type: string
+        refundStatus:
+          type: string
+        shippingMethod:
+          type: string
+          enum: [standard, express]
+        supportNotes:
+          type: array
+          items:
+            type: string
+    OrderItem:
+      type: object
+      required: [productId, productName, variant, quantity, price]
+      properties:
+        productId:
+          type: string
+        productName:
+          type: string
+        variant:
+          type: string
+        quantity:
+          type: integer
+        price:
+          type: number
+    InventoryEvent:
+      type: object
+      required:
+        - productId
+        - variant
+        - quantityBefore
+        - quantityAfter
+        - reason
+        - updatedBy
+        - timestamp
+      properties:
+        productId:
+          type: string
+        variant:
+          type: string
+        quantityBefore:
+          type: number
+        quantityAfter:
+          type: number
+        reason:
+          type: string
+        updatedBy:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    EventItem:
+      type: object
+      required: [timestamp, role, route, eventType, entityType, entityId, details]
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        role:
+          type: string
+        route:
+          type: string
+        eventType:
+          type: string
+        entityType:
+          type: string
+        entityId:
+          type: string
+        details:
+          type: object
+          additionalProperties: true
+    Summary:
+      type: object
+      required:
+        - subtotal
+        - itemDiscount
+        - shippingBeforeDiscount
+        - shippingDiscount
+        - shipping
+        - tax
+        - total
+        - couponMessage
+      properties:
+        subtotal:
+          type: number
+        itemDiscount:
+          type: number
+        shippingBeforeDiscount:
+          type: number
+        shippingDiscount:
+          type: number
+        shipping:
+          type: number
+        tax:
+          type: number
+        total:
+          type: number
+        couponMessage:
+          type: string
+    Report:
+      type: object
+      required: [orderCount, refundCount, inventoryEventCount]
+      properties:
+        orderCount:
+          type: integer
+        refundCount:
+          type: integer
+        inventoryEventCount:
+          type: integer
+    WebhookReceipt:
+      type: object
+      required: [eventId, orderRef, status, at]
+      properties:
+        eventId:
+          type: string
+        orderRef:
+          type: string
+        status:
+          type: string
+          enum: [paid, failed]
+        at:
+          type: string
+          format: date-time

@@ -1,0 +1,30 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== DB validation ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=670251524
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 7 items / 6 deselected / 1 selected
+
+e2e_test/db/test_database.py::test_reset_restores_mutable_tables ERROR   [100%]
+
+==================================== ERRORS ====================================
+_____________ ERROR at setup of test_reset_restores_mutable_tables _____________
+e2e_test/db/conftest.py:15: in clean_state
+    reset_state()
+e2e_test/shared/reset.py:10: in reset_state
+    assert state["nextOrderNumber"] == 2001
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+=========================== short test summary info ============================
+ERROR e2e_test/db/test_database.py::test_reset_restores_mutable_tables - Asse...
+======================== 6 deselected, 1 error in 0.31s ========================
+
+FAILED (db)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 68187 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

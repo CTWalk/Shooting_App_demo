@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 6004210..736e730 100644
+--- a/server.js
++++ b/server.js
+@@ -116,7 +116,7 @@ function getSession(req, state) {
+ }
+ 
+ function setSessionCookie(res, sessionId) {
+-  res.setHeader("Set-Cookie", `${sessionCookieName}=${encodeURIComponent(sessionId)}; HttpOnly; SameSite=Lax; Path=/`);
++  res.setHeader("Set-Cookie", `commerceops_session_v2=${encodeURIComponent(sessionId)}; HttpOnly; SameSite=Lax; Path=/`);
+ }
+ 
+ function clearSessionCookie(res) {

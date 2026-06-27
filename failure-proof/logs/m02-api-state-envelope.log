@@ -1,0 +1,239 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== Scope 2: API ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=1256694115
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 30 items
+
+e2e_test/shared/test_harness.py::test_shared_harness PASSED              [  3%]
+e2e_test/api/test_coverage_gaps.py::test_bulk15_is_ops_only_and_rejected_at_customer_checkout PASSED [  6%]
+e2e_test/api/test_coverage_gaps.py::test_hazmat_fulfillment_blocked_until_shipping_fixed PASSED [ 10%]
+e2e_test/api/test_coverage_gaps.py::test_cross_role_chain_ops_customer_support FAILED [ 13%]
+e2e_test/api/test_coverage_gaps.py::test_hazmat_express_blocked_then_standard_allowed PASSED [ 16%]
+e2e_test/api/test_coverage_gaps.py::test_save10_rejected_below_threshold_then_applied_above PASSED [ 20%]
+e2e_test/api/test_coverage_gaps.py::test_similar_product_names_are_disambiguated FAILED [ 23%]
+e2e_test/api/test_coverage_gaps.py::test_freeship_removes_standard_shipping_only PASSED [ 26%]
+e2e_test/api/test_contract.py::test_contract_smoke FAILED                [ 30%]
+e2e_test/api/test_contract.py::test_openapi_live_covers_every_documented_route FAILED [ 33%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/notes-body11-customer] PASSED [ 36%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/refund-None-customer] PASSED [ 40%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/start-body7-support] PASSED [ 43%]
+e2e_test/api/test_business_rules.py::test_welcome20_is_rejected_in_backend_truth FAILED [ 46%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/shipping-quote-body8-support] PASSED [ 50%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[PATCH-/api/inventory-body15-customer] PASSED [ 53%]
+e2e_test/api/test_business_rules.py::test_failed_payment_refund_guard PASSED [ 56%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/coupons/apply-body6-support] PASSED [ 60%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/fulfillment-body14-customer] PASSED [ 63%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[PATCH-/api/cart/items/missing-body4-support] PASSED [ 66%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[GET-/api/orders-None-customer] PASSED [ 70%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders-body2-support] PASSED [ 73%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[GET-/api/reports-None-customer] PASSED [ 76%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[DELETE-/api/cart/items/missing-None-support] PASSED [ 80%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/checkout/payment-complete-body9-support] PASSED [ 83%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/approve-return-None-customer] PASSED [ 86%]
+e2e_test/api/test_business_rules.py::test_shipping_quote_transitions_without_fixed_sleep FAILED [ 90%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/orders/ORD-1001/return-request-body10-support] PASSED [ 93%]
+e2e_test/api/test_business_rules.py::test_rbac_matrix[POST-/api/cart/items-body3-support] PASSED [ 96%]
+e2e_test/api/test_business_rules.py::test_inventory_zero_rejects_later_cart_add PASSED [100%]
+
+=================================== FAILURES ===================================
+__________________ test_cross_role_chain_ops_customer_support __________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:138: in _get_data
+    value, _ = self._get_content_and_schema(raw_data, content, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:292: in _get_content_and_schema
+    self._validate_schema(schema, deserialised)
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:187: in _validate_schema
+    validator.validate(value)
+.venv/lib/python3.14/site-packages/openapi_core/validation/schemas/validators.py:40: in validate
+    raise InvalidSchemaValue(value, schema_type, schema_errors=errors)
+E   openapi_core.validation.schemas.exceptions.InvalidSchemaValue: Value {'ok': True, 'user': {'id': 'user-customer', 'email': 'customer@example.com', 'role': 'customer', 'name': 'Customer Tester'}} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:138: in test_cross_role_chain_ops_customer_support
+    seen = call(customer, "GET", "/api/state").json()["state"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:14: in validate_response
+    API.validate_response(
+.venv/lib/python3.14/site-packages/openapi_core/app.py:664: in validate_response
+    self.validate_apicall_response(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:744: in validate_apicall_response
+    self.response_validator.validate(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:214: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:65: in _iter_errors
+    self._get_data(data, mimetype, operation_response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:33: in wrapper
+    self._raise_error(exc, self.err_validate_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.response.exceptions.InvalidData: InvalidData: Value {'ok': True, 'user': {'id': 'user-customer', 'email': 'customer@example.com', 'role': 'customer', 'name': 'Customer Tester'}} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+_________________ test_similar_product_names_are_disambiguated _________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:138: in _get_data
+    value, _ = self._get_content_and_schema(raw_data, content, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:292: in _get_content_and_schema
+    self._validate_schema(schema, deserialised)
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:187: in _validate_schema
+    validator.validate(value)
+.venv/lib/python3.14/site-packages/openapi_core/validation/schemas/validators.py:40: in validate
+    raise InvalidSchemaValue(value, schema_type, schema_errors=errors)
+E   openapi_core.validation.schemas.exceptions.InvalidSchemaValue: Value {'ok': True, 'user': {'id': 'user-customer', 'email': 'customer@example.com', 'role': 'customer', 'name': 'Customer Tester'}} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_coverage_gaps.py:111: in test_similar_product_names_are_disambiguated
+    cart = call(customer, "GET", "/api/state").json()["state"]["cart"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:14: in validate_response
+    API.validate_response(
+.venv/lib/python3.14/site-packages/openapi_core/app.py:664: in validate_response
+    self.validate_apicall_response(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:744: in validate_apicall_response
+    self.response_validator.validate(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:214: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:65: in _iter_errors
+    self._get_data(data, mimetype, operation_response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:33: in wrapper
+    self._raise_error(exc, self.err_validate_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.response.exceptions.InvalidData: InvalidData: Value {'ok': True, 'user': {'id': 'user-customer', 'email': 'customer@example.com', 'role': 'customer', 'name': 'Customer Tester'}} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+_____________________________ test_contract_smoke ______________________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:138: in _get_data
+    value, _ = self._get_content_and_schema(raw_data, content, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:292: in _get_content_and_schema
+    self._validate_schema(schema, deserialised)
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:187: in _validate_schema
+    validator.validate(value)
+.venv/lib/python3.14/site-packages/openapi_core/validation/schemas/validators.py:40: in validate
+    raise InvalidSchemaValue(value, schema_type, schema_errors=errors)
+E   openapi_core.validation.schemas.exceptions.InvalidSchemaValue: Value {'ok': True, 'user': None} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_contract.py:22: in test_contract_smoke
+    validate_response(response)
+e2e_test/shared/openapi.py:14: in validate_response
+    API.validate_response(
+.venv/lib/python3.14/site-packages/openapi_core/app.py:664: in validate_response
+    self.validate_apicall_response(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:744: in validate_apicall_response
+    self.response_validator.validate(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:214: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:65: in _iter_errors
+    self._get_data(data, mimetype, operation_response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:33: in wrapper
+    self._raise_error(exc, self.err_validate_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.response.exceptions.InvalidData: InvalidData: Value {'ok': True, 'user': None} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+_______________ test_openapi_live_covers_every_documented_route ________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:138: in _get_data
+    value, _ = self._get_content_and_schema(raw_data, content, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:292: in _get_content_and_schema
+    self._validate_schema(schema, deserialised)
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:187: in _validate_schema
+    validator.validate(value)
+.venv/lib/python3.14/site-packages/openapi_core/validation/schemas/validators.py:40: in validate
+    raise InvalidSchemaValue(value, schema_type, schema_errors=errors)
+E   openapi_core.validation.schemas.exceptions.InvalidSchemaValue: Value {'ok': True, 'user': None} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_contract.py:28: in test_openapi_live_covers_every_documented_route
+    assert call(anonymous, "GET", path).status_code == 200
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:14: in validate_response
+    API.validate_response(
+.venv/lib/python3.14/site-packages/openapi_core/app.py:664: in validate_response
+    self.validate_apicall_response(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:744: in validate_apicall_response
+    self.response_validator.validate(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:214: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:65: in _iter_errors
+    self._get_data(data, mimetype, operation_response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:33: in wrapper
+    self._raise_error(exc, self.err_validate_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.response.exceptions.InvalidData: InvalidData: Value {'ok': True, 'user': None} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+_________________ test_welcome20_is_rejected_in_backend_truth __________________
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:31: in wrapper
+    return f(*args, **kwds)
+           ^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:138: in _get_data
+    value, _ = self._get_content_and_schema(raw_data, content, mimetype)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:292: in _get_content_and_schema
+    self._validate_schema(schema, deserialised)
+.venv/lib/python3.14/site-packages/openapi_core/validation/validators.py:187: in _validate_schema
+    validator.validate(value)
+.venv/lib/python3.14/site-packages/openapi_core/validation/schemas/validators.py:40: in validate
+    raise InvalidSchemaValue(value, schema_type, schema_errors=errors)
+E   openapi_core.validation.schemas.exceptions.InvalidSchemaValue: Value {'ok': True, 'user': {'id': 'user-customer', 'email': 'customer@example.com', 'role': 'customer', 'name': 'Customer Tester'}} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+
+The above exception was the direct cause of the following exception:
+e2e_test/api/test_business_rules.py:51: in test_welcome20_is_rejected_in_backend_truth
+    state = call(customer, "GET", "/api/state").json()["state"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+e2e_test/shared/openapi.py:24: in call
+    validate_response(response, validate_request=check_request)
+e2e_test/shared/openapi.py:14: in validate_response
+    API.validate_response(
+.venv/lib/python3.14/site-packages/openapi_core/app.py:664: in validate_response
+    self.validate_apicall_response(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/app.py:744: in validate_apicall_response
+    self.response_validator.validate(request, response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:214: in validate
+    raise err
+.venv/lib/python3.14/site-packages/openapi_core/validation/response/validators.py:65: in _iter_errors
+    self._get_data(data, mimetype, operation_response)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:33: in wrapper
+    self._raise_error(exc, self.err_validate_cls, f, *args, **kwds)
+.venv/lib/python3.14/site-packages/openapi_core/validation/decorators.py:58: in _raise_error
+    raise init(**kw) from exc
+E   openapi_core.validation.response.exceptions.InvalidData: InvalidData: Value {'ok': True, 'user': {'id': 'user-customer', 'email': 'customer@example.com', 'role': 'customer', 'name': 'Customer Tester'}} not valid for schema of type object: (<ValidationError: "'state' is a required property">,)
+_____________ test_shipping_quote_transitions_without_fixed_sleep ______________
+e2e_test/api/test_business_rules.py:90: in test_shipping_quote_transitions_without_fixed_sleep
+    state = requests.get(f"{BASE_URL}/api/state", timeout=1).json()["state"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'state'
+=========================== short test summary info ============================
+FAILED e2e_test/api/test_coverage_gaps.py::test_cross_role_chain_ops_customer_support
+FAILED e2e_test/api/test_coverage_gaps.py::test_similar_product_names_are_disambiguated
+FAILED e2e_test/api/test_contract.py::test_contract_smoke - openapi_core.vali...
+FAILED e2e_test/api/test_contract.py::test_openapi_live_covers_every_documented_route
+FAILED e2e_test/api/test_business_rules.py::test_welcome20_is_rejected_in_backend_truth
+FAILED e2e_test/api/test_business_rules.py::test_shipping_quote_transitions_without_fixed_sleep
+========================= 6 failed, 24 passed in 8.40s =========================
+
+FAILED (api)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 61246 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

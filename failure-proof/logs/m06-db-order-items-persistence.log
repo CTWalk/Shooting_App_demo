@@ -1,0 +1,28 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== DB validation ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=3539845164
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 7 items / 6 deselected / 1 selected
+
+e2e_test/db/test_database.py::test_order_flow_persists_relations_atomically FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_order_flow_persists_relations_atomically _________________
+e2e_test/db/test_database.py:59: in test_order_flow_persists_relations_atomically
+    assert scalar(db, "SELECT count(*) FROM order_items WHERE order_id = %s", (order["id"],)) == 1
+E   AssertionError: assert 0 == 1
+E    +  where 0 = scalar(<psycopg.Connection [IDLE] (host=127.0.0.1 database=commerceops) at 0x11548c590>, 'SELECT count(*) FROM order_items WHERE order_id = %s', ('ORD-2001',))
+=========================== short test summary info ============================
+FAILED e2e_test/db/test_database.py::test_order_flow_persists_relations_atomically
+======================= 1 failed, 6 deselected in 1.95s ========================
+
+FAILED (db)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 67031 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

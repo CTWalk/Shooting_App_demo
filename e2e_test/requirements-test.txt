@@ -1,0 +1,12 @@
+Appium-Python-Client==5.3.1
+Pillow==12.2.0
+PyYAML==6.0.3
+jsonschema==4.26.0
+numpy==2.4.3
+openapi-core==0.23.1
+opencv-python==4.13.0.92
+pytest==9.1.1
+pytest-randomly==4.1.0
+psycopg[binary]==3.3.4
+requests==2.34.2
+selenium==4.45.0

@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 6004210..4e6b2c9 100644
+--- a/server.js
++++ b/server.js
+@@ -509,7 +509,7 @@ async function handleApi(req, res, url) {
+   if (method === "GET" && pathname === "/api/state") {
+     const state = await loadState();
+     const auth = getSession(req, state);
+-    sendState(res, state, { user: safeUser(auth?.user) });
++    sendJson(res, 200, { ok: true, user: safeUser(auth?.user) });
+     return true;
+   }
+ 

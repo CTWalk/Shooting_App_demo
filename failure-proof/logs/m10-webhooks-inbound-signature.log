@@ -1,0 +1,47 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== Scope 3: Webhooks ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=1080722606
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 6 items / 3 deselected / 3 selected
+
+e2e_test/webhooks/test_inbound.py::test_inbound_error_codes FAILED       [ 33%]
+e2e_test/webhooks/test_inbound.py::test_inbound_idempotency_records_duplicate_without_reapply FAILED [ 66%]
+e2e_test/webhooks/test_inbound.py::test_inbound_signature_and_state_apply FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_inbound_error_codes ___________________________
+e2e_test/webhooks/test_inbound.py:61: in test_inbound_error_codes
+    assert send(payload("evt-bad-status", status="other")).status_code == 400
+E   assert 401 == 400
+E    +  where 401 = <Response [401]>.status_code
+E    +    where <Response [401]> = send(b'{"eventId":"evt-bad-status","orderRef":"ORD-1003","status":"other"}')
+E    +      where b'{"eventId":"evt-bad-status","orderRef":"ORD-1003","status":"other"}' = payload('evt-bad-status', status='other')
+__________ test_inbound_idempotency_records_duplicate_without_reapply __________
+e2e_test/webhooks/test_inbound.py:44: in test_inbound_idempotency_records_duplicate_without_reapply
+    assert send(raw).json()["applied"] is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'applied'
+____________________ test_inbound_signature_and_state_apply ____________________
+e2e_test/webhooks/test_inbound.py:33: in test_inbound_signature_and_state_apply
+    assert send(payload(), signed=True).status_code == 200
+E   assert 401 == 200
+E    +  where 401 = <Response [401]>.status_code
+E    +    where <Response [401]> = send(b'{"eventId":"evt-1","orderRef":"ORD-1003","status":"paid"}', signed=True)
+E    +      where b'{"eventId":"evt-1","orderRef":"ORD-1003","status":"paid"}' = payload()
+=========================== short test summary info ============================
+FAILED e2e_test/webhooks/test_inbound.py::test_inbound_error_codes - assert 4...
+FAILED e2e_test/webhooks/test_inbound.py::test_inbound_idempotency_records_duplicate_without_reapply
+FAILED e2e_test/webhooks/test_inbound.py::test_inbound_signature_and_state_apply
+======================= 3 failed, 3 deselected in 0.48s ========================
+
+FAILED (webhooks)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 73069 Terminated: 15          node e2e_test/tools/webhook-sink/index.js > /tmp/sink.log 2>&1
+e2e_test/run-all.sh: line 23: 73090 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

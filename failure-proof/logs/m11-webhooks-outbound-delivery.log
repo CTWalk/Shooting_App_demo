@@ -1,0 +1,51 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== Scope 3: Webhooks ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=3846887045
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 6 items / 3 deselected / 3 selected
+
+e2e_test/webhooks/test_outbound.py::test_outbound_retries_and_never_breaks_order_api FAILED [ 33%]
+e2e_test/webhooks/test_outbound.py::test_outbound_order_delivery_is_signed FAILED [ 66%]
+e2e_test/webhooks/test_outbound.py::test_webhook_feature_is_inert_when_unset FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_outbound_retries_and_never_breaks_order_api _______________
+e2e_test/webhooks/test_outbound.py:52: in test_outbound_retries_and_never_breaks_order_api
+    assert len({item["body"]["id"] for item in received}) == 1
+E   AssertionError: assert 3 == 1
+E    +  where 3 = len({'0cab47aa-2b25-4339-8a34-53499fa418e5', '320f2541-4983-4623-87b8-df7fa4123bed', 'a2f747ae-cd8e-4ff6-ac44-682f65804a0a'})
+____________________ test_outbound_order_delivery_is_signed ____________________
+e2e_test/webhooks/test_outbound.py:43: in test_outbound_order_delivery_is_signed
+    assert valid_signature(received[0])
+E   AssertionError: assert False
+E    +  where False = valid_signature({'path': '/', 'headers': {'content-type': 'application/json', 'content-length': '353', 'x-signature': 'sha256=a2261a848d21b346350559bfca180324fcaaf2f58790cd8a145c23c009ade4ba', 'host': '127.0.0.1:4174', ...}, 'body': {'id': 'b86448bb-fd72-4df8-a567-b5dcf5de13a9', 'type': 'order_placed', 'occurredAt': '2026-06-27T06:14:28.989Z', 'data': {'timestamp': '2026-06-27T06:14:28.989Z', 'role': 'customer', 'route': '', 'eventType': 'order_placed', ...}}})
+___________________ test_webhook_feature_is_inert_when_unset ___________________
+e2e_test/webhooks/test_outbound.py:79: in test_webhook_feature_is_inert_when_unset
+    assert requests.get(f"{SINK_URL}/__deliveries", timeout=2).json() == []
+E   AssertionError: assert [{'path': '/'...aced', ...}}}] == []
+E     
+E     Left contains one more item: {'path': '/', 'headers': {'content-type': 'application/json', 'content-length': '312', 'x-signature': 'sha256=8888cca6..., 'data': {'timestamp': '2026-06-27T06:14:29.142Z', 'role': 'unknown', 'route': '', 'eventType': 'order_placed', ...}}}
+E     
+E     Full diff:
+E     - []
+E     + [
+E     +     {...
+E     
+E     ...Full output truncated (28 lines hidden), use '-vv' to show
+=========================== short test summary info ============================
+FAILED e2e_test/webhooks/test_outbound.py::test_outbound_retries_and_never_breaks_order_api
+FAILED e2e_test/webhooks/test_outbound.py::test_outbound_order_delivery_is_signed
+FAILED e2e_test/webhooks/test_outbound.py::test_webhook_feature_is_inert_when_unset
+======================= 3 failed, 3 deselected in 5.22s ========================
+
+FAILED (webhooks)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 74352 Terminated: 15          node e2e_test/tools/webhook-sink/index.js > /tmp/sink.log 2>&1
+e2e_test/run-all.sh: line 23: 74363 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

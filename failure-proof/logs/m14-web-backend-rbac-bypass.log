@@ -1,0 +1,57 @@
+
+> commerceops-qa-demo@0.2.0 pretest:e2e
+> npm run build
+
+
+> commerceops-qa-demo@0.2.0 build
+> npm run preflight && ng build
+
+
+> commerceops-qa-demo@0.2.0 preflight
+> node -e "eval(require('fs').readFileSync('scripts/check-node.mjs','utf8'))"
+
+Node 20.19.5 is compatible with Angular 21.
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-CO55JPYP.js    | main          | 343.50 kB |                86.20 kB
+styles-SESYYF2F.css | styles        |   9.40 kB |                 2.43 kB
+
+                    | Initial total | 352.90 kB |                88.63 kB
+
+Application bundle generation complete. [3.387 seconds] - 2026-06-27T08:04:48.518Z
+
+Output location: [source-repo]/dist/commerceops
+
+
+> commerceops-qa-demo@0.2.0 test:e2e
+> playwright test --config=e2e_test/playwright.config.ts --grep SC-05
+
+[1A[2K[2m[WebServer] [22m(node:87293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [chromium] › e2e_test/web/rbac.spec.ts:35:7 › Role-Based Access Control › SC-05: Backend API rejects bypassed API calls
+[1A[2K  1) [chromium] › e2e_test/web/rbac.spec.ts:35:7 › Role-Based Access Control › SC-05: Backend API rejects bypassed API calls 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m403[39m
+    Received: [31m200[39m
+
+      47 |
+      48 |     // Expect standard rejection
+    > 49 |     expect(interceptRes.status()).toBe(403);
+         |                                   ^
+      50 |     const result = await interceptRes.json();
+      51 |     expect(result.error).toBe('This account cannot perform that action.');
+      52 |   });
+        at [source-repo]/e2e_test/web/rbac.spec.ts:49:35
+
+    Error Context: test-results/rbac-Role-Based-Access-Con-aa268--rejects-bypassed-API-calls-chromium/error-context.md
+
+
+[1A[2K  1 failed
+    [chromium] › e2e_test/web/rbac.spec.ts:35:7 › Role-Based Access Control › SC-05: Backend API rejects bypassed API calls 

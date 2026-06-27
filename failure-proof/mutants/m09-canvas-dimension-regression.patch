@@ -1,0 +1,13 @@
+diff --git a/src/app/pages/reports.component.ts b/src/app/pages/reports.component.ts
+index c069e4e..c6d2310 100644
+--- a/src/app/pages/reports.component.ts
++++ b/src/app/pages/reports.component.ts
+@@ -20,7 +20,7 @@ import { money } from "../utils";
+ 
+       <section class="report-layout">
+         <article class="panel">
+-          <canvas #reportCanvas width="840" height="430" data-testid="report-canvas" aria-label="Orders and refund canvas report"></canvas>
++          <canvas #reportCanvas width="800" height="400" data-testid="report-canvas" aria-label="Orders and refund canvas report"></canvas>
+         </article>
+ 
+         <aside class="panel">

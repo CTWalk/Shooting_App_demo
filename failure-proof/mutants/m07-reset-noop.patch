@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 6004210..d185a7e 100644
+--- a/server.js
++++ b/server.js
+@@ -621,7 +621,7 @@ async function handleApi(req, res, url) {
+   if (method === "POST" && pathname === "/api/reset") {
+     clearSessionCookie(res);
+     const state = await loadState();
+-    sendState(res, await resetState(getContext(req, body, state)), { authenticated: false, user: null, message: "QA demo state reset." });
++    sendState(res, state, { authenticated: false, user: null, message: "QA demo state reset." });
+     return true;
+   }
+ 

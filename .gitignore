@@ -1,0 +1,51 @@
+# .gitignore for Shooting_app
+
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build artifacts
+dist/
+.angular/
+
+# Runtime files
+server*.log
+*.log
+!failure-proof/logs/*.log
+
+# Environment
+.env
+.env.local
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Test reports
+test-results/
+playwright-report/
+
+# Build cache
+.angular/cache/
+
+# Legacy pre-PostgreSQL runtime state
+data/runtime-state.json
+
+# System files
+.git2/
+
+# Development artifacts
+outputs/
+
+# Personal planning notes and temporary documentation
+# Use .git/info/exclude instead for one-off personal files that do not belong
+# in the shared project convention.
+.local-docs/
+docs/product/qa-control-tower-spec.md

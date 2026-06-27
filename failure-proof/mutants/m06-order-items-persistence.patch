@@ -1,0 +1,13 @@
+diff --git a/db.js b/db.js
+index b88eadf..3849cb7 100644
+--- a/db.js
++++ b/db.js
+@@ -267,7 +267,7 @@ async function saveState(state) {
+           order.shippingMethod, position
+         ]
+       );
+-      for (const [itemPosition, item] of order.items.entries()) {
++      for (const [itemPosition, item] of [].entries()) {
+         await client.query(
+           `INSERT INTO order_items(
+             order_id, position, product_id, product_name, variant, quantity, price

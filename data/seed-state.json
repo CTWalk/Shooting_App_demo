@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "nextOrderNumber": 2001,
+  "users": [
+    {
+      "id": "user-customer",
+      "email": "customer@example.com",
+      "password": "commerce-demo",
+      "role": "customer",
+      "name": "Customer Tester"
+    },
+    {
+      "id": "user-support",
+      "email": "support@example.com",
+      "password": "commerce-demo",
+      "role": "support",
+      "name": "Support Tester"
+    },
+    {
+      "id": "user-operations",
+      "email": "ops@example.com",
+      "password": "commerce-demo",
+      "role": "operations",
+      "name": "Operations Tester"
+    }
+  ],
+  "sessions": {},
+  "products": [
+    {
+      "id": "aerotrail-runner",
+      "name": "AeroTrail Runner",
+      "category": "Footwear",
+      "price": 128,
+      "description": "Light trail shoe with a precise size choice required before cart.",
+      "variants": ["8", "9", "10", "11", "12", "13"],
+      "stockByVariant": { "8": 4, "9": 3, "10": 0, "11": 2, "12": 1, "13": 0 },
+      "requiresSizePicker": true,
+      "shippingClass": "standard",
+      "isHazmat": false,
+      "imageKind": "shoe",
+      "imageLabel": "Trail shoe"
+    },
+    {
+      "id": "aerotrail-runner-plus",
+      "name": "AeroTrail Runner Plus",
+      "category": "Footwear",
+      "price": 158,
+      "description": "A premium sibling product with a similar name and different stock.",
+      "variants": ["8", "9", "10", "11"],
+      "stockByVariant": { "8": 2, "9": 2, "10": 2, "11": 2 },
+      "requiresSizePicker": false,
+      "shippingClass": "standard",
+      "isHazmat": false,
+      "imageKind": "shoe",
+      "imageLabel": "Runner plus"
+    },
+    {
+      "id": "packable-rain-shell",
+      "name": "Packable Rain Shell",
+      "category": "Outerwear",
+      "price": 96,
+      "description": "A straightforward product for baseline shopping and checkout flows.",
+      "variants": ["S", "M", "L"],
+      "stockByVariant": { "S": 5, "M": 7, "L": 4 },
+      "requiresSizePicker": false,
+      "shippingClass": "standard",
+      "isHazmat": false,
+      "imageKind": "shell",
+      "imageLabel": "Rain shell"
+    },
+    {
+      "id": "summit-hydration-pack",
+      "name": "Summit Hydration Pack",
+      "category": "Packs",
+      "price": 142,
+      "description": "Bulky pack with a delayed shipping quote at checkout.",
+      "variants": ["Default"],
+      "stockByVariant": { "Default": 6 },
+      "requiresSizePicker": false,
+      "shippingClass": "bulky",
+      "isHazmat": false,
+      "imageKind": "pack",
+      "imageLabel": "Hydration pack"
+    },
+    {
+      "id": "lithium-camp-lantern",
+      "name": "Lithium Camp Lantern",
+      "category": "Camp",
+      "price": 74,
+      "description": "Hazmat item that cannot use express shipping.",
+      "variants": ["Default"],
+      "stockByVariant": { "Default": 5 },
+      "requiresSizePicker": false,
+      "shippingClass": "hazmat",
+      "isHazmat": true,
+      "imageKind": "lantern",
+      "imageLabel": "Lantern"
+    },
+    {
+      "id": "trail-repair-kit",
+      "name": "Trail Repair Kit",
+      "category": "Accessories",
+      "price": 38,
+      "description": "Low stock item used for inventory invalidation scenarios.",
+      "variants": ["Default"],
+      "stockByVariant": { "Default": 1 },
+      "requiresSizePicker": false,
+      "shippingClass": "standard",
+      "isHazmat": false,
+      "imageKind": "kit",
+      "imageLabel": "Repair kit"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "SAVE10",
+      "label": "10 percent off eligible carts",
+      "discountType": "percent",
+      "discountValue": 10,
+      "minimumSubtotal": 100,
+      "validShippingMethods": ["standard", "express"],
+      "status": "active"
+    },
+    {
+      "code": "FREESHIP",
+      "label": "Free standard shipping",
+      "discountType": "shipping",
+      "discountValue": 100,
+      "minimumSubtotal": 0,
+      "validShippingMethods": ["standard"],
+      "status": "active"
+    },
+    {
+      "code": "WELCOME20",
+      "label": "Expired welcome offer",
+      "discountType": "percent",
+      "discountValue": 20,
+      "minimumSubtotal": 0,
+      "validShippingMethods": ["standard"],
+      "status": "expired"
+    },
+    {
+      "code": "BULK15",
+      "label": "Operations bulk order only",
+      "discountType": "percent",
+      "discountValue": 15,
+      "minimumSubtotal": 300,
+      "validShippingMethods": ["standard"],
+      "status": "ops_only"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-1001",
+      "customerName": "Mina Carter",
+      "email": "mina.carter@example.com",
+      "items": [
+        {
+          "productId": "packable-rain-shell",
+          "productName": "Packable Rain Shell",
+          "variant": "M",
+          "quantity": 1,
+          "price": 96
+        }
+      ],
+      "subtotal": 96,
+      "discount": 0,
+      "shipping": 9.95,
+      "tax": 8.48,
+      "total": 114.43,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "fulfillmentStatus": "delivered",
+      "returnStatus": "none",
+      "refundStatus": "none",
+      "shippingMethod": "standard",
+      "supportNotes": []
+    },
+    {
+      "id": "ORD-1002",
+      "customerName": "Riley Stone",
+      "email": "riley.stone@example.com",
+      "items": [
+        {
+          "productId": "lithium-camp-lantern",
+          "productName": "Lithium Camp Lantern",
+          "variant": "Default",
+          "quantity": 1,
+          "price": 74
+        }
+      ],
+      "subtotal": 74,
+      "discount": 0,
+      "shipping": 19.95,
+      "tax": 7.52,
+      "total": 101.47,
+      "status": "paid",
+      "paymentStatus": "paid",
+      "fulfillmentStatus": "pending",
+      "returnStatus": "none",
+      "refundStatus": "none",
+      "shippingMethod": "express",
+      "supportNotes": ["Express shipping must be corrected before shipment."]
+    },
+    {
+      "id": "ORD-1003",
+      "customerName": "Jordan Lee",
+      "email": "jordan.lee@example.com",
+      "items": [
+        {
+          "productId": "summit-hydration-pack",
+          "productName": "Summit Hydration Pack",
+          "variant": "Default",
+          "quantity": 1,
+          "price": 142
+        }
+      ],
+      "subtotal": 142,
+      "discount": 0,
+      "shipping": 14.5,
+      "tax": 12.52,
+      "total": 169.02,
+      "status": "payment_failed",
+      "paymentStatus": "failed",
+      "fulfillmentStatus": "blocked",
+      "returnStatus": "none",
+      "refundStatus": "not_applicable",
+      "shippingMethod": "standard",
+      "supportNotes": []
+    },
+    {
+      "id": "ORD-1004",
+      "customerName": "Avery Chen",
+      "email": "avery.chen@example.com",
+      "items": [
+        {
+          "productId": "trail-repair-kit",
+          "productName": "Trail Repair Kit",
+          "variant": "Default",
+          "quantity": 1,
+          "price": 38
+        }
+      ],
+      "subtotal": 38,
+      "discount": 0,
+      "shipping": 9.95,
+      "tax": 3.84,
+      "total": 51.79,
+      "status": "paid",
+      "paymentStatus": "paid",
+      "fulfillmentStatus": "partial",
+      "returnStatus": "none",
+      "refundStatus": "none",
+      "shippingMethod": "standard",
+      "supportNotes": ["Waiting on stock confirmation."]
+    },
+    {
+      "id": "ORD-1005",
+      "customerName": "Avery Chan",
+      "email": "avery.chan@example.com",
+      "items": [
+        {
+          "productId": "aerotrail-runner-plus",
+          "productName": "AeroTrail Runner Plus",
+          "variant": "9",
+          "quantity": 1,
+          "price": 158
+        }
+      ],
+      "subtotal": 158,
+      "discount": 15.8,
+      "shipping": 9.95,
+      "tax": 12.17,
+      "total": 164.32,
+      "status": "paid",
+      "paymentStatus": "paid",
+      "fulfillmentStatus": "pending",
+      "returnStatus": "none",
+      "refundStatus": "none",
+      "shippingMethod": "standard",
+      "supportNotes": []
+    },
+    {
+      "id": "ORD-1006",
+      "customerName": "Avery Chen",
+      "email": "avery.chen+office@example.com",
+      "items": [
+        {
+          "productId": "aerotrail-runner",
+          "productName": "AeroTrail Runner",
+          "variant": "9",
+          "quantity": 1,
+          "price": 128
+        }
+      ],
+      "subtotal": 128,
+      "discount": 0,
+      "shipping": 9.95,
+      "tax": 11.04,
+      "total": 148.99,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "fulfillmentStatus": "delivered",
+      "returnStatus": "none",
+      "refundStatus": "none",
+      "shippingMethod": "standard",
+      "supportNotes": []
+    }
+  ],
+  "inventoryEvents": [],
+  "cart": [],
+  "coupon": null,
+  "checkout": {
+    "addressName": "",
+    "addressLine": "",
+    "city": "",
+    "shippingMethod": "standard",
+    "quoteStatus": "idle",
+    "quoteValue": null,
+    "paymentComplete": false
+  },
+  "events": [],
+  "webhookReceipts": []
+}

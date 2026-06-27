@@ -1,0 +1,78 @@
+
+> commerceops-qa-demo@0.2.0 pretest:e2e
+> npm run build
+
+
+> commerceops-qa-demo@0.2.0 build
+> npm run preflight && ng build
+
+
+> commerceops-qa-demo@0.2.0 preflight
+> node -e "eval(require('fs').readFileSync('scripts/check-node.mjs','utf8'))"
+
+Node 20.19.5 is compatible with Angular 21.
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-CO55JPYP.js    | main          | 343.50 kB |                86.20 kB
+styles-SESYYF2F.css | styles        |   9.40 kB |                 2.43 kB
+
+                    | Initial total | 352.90 kB |                88.63 kB
+
+Application bundle generation complete. [3.217 seconds] - 2026-06-27T08:17:00.802Z
+
+Output location: [source-repo]/dist/commerceops
+
+
+> commerceops-qa-demo@0.2.0 test:e2e
+> playwright test --config=e2e_test/playwright.config.ts --grep SC-14|SC-15
+
+[1A[2K[2m[WebServer] [22m(node:95770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+[1A[2K[1/2] [chromium] › e2e_test/web/system.serve-build.spec.ts:9:7 › System Core Routing and State Determinism › SC-14: Angular 21 build output is served by server.js
+[1A[2K  1) [chromium] › e2e_test/web/system.serve-build.spec.ts:9:7 › System Core Routing and State Determinism › SC-14: Angular 21 build output is served by server.js 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"CommerceOps[7m QA Demo[27m"[39m
+    Received: [31m"CommerceOps"[39m
+
+      15 |
+      16 |     const title = await page.title();
+    > 17 |     expect(title).toBe('CommerceOps QA Demo');
+         |                   ^
+      18 |     await snap('Page_title_matches_CommerceOps_QA_Demo');
+      19 |   });
+      20 |
+        at [source-repo]/e2e_test/web/system.serve-build.spec.ts:17:19
+
+    Error Context: test-results/system.serve-build-System--97387-tput-is-served-by-server-js-chromium/error-context.md
+
+
+[1A[2K[2/2] [chromium] › e2e_test/web/system.serve-build.spec.ts:21:7 › System Core Routing and State Determinism › SC-15: POST /api/reset reliably restores seed state & GET /api/state is sufficient
+[1A[2K  2) [chromium] › e2e_test/web/system.serve-build.spec.ts:21:7 › System Core Routing and State Determinism › SC-15: POST /api/reset reliably restores seed state & GET /api/state is sufficient 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: > [32m0[39m
+    Received:   [31m0[39m
+
+      33 |     // 3. Verify determinism
+      34 |     expect(state.state).toBeDefined();
+    > 35 |     expect(state.state.users.length).toBeGreaterThan(0);
+         |                                      ^
+      36 |     expect(state.state.products.length).toBeGreaterThan(0);
+      37 |   });
+      38 | });
+        at [source-repo]/e2e_test/web/system.serve-build.spec.ts:35:38
+
+    Error Context: test-results/system.serve-build-System--97a8d-GET-api-state-is-sufficient-chromium/error-context.md
+
+
+[1A[2K  2 failed
+    [chromium] › e2e_test/web/system.serve-build.spec.ts:9:7 › System Core Routing and State Determinism › SC-14: Angular 21 build output is served by server.js 
+    [chromium] › e2e_test/web/system.serve-build.spec.ts:21:7 › System Core Routing and State Determinism › SC-15: POST /api/reset reliably restores seed state & GET /api/state is sufficient 

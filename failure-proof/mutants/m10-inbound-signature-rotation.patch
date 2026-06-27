@@ -1,0 +1,13 @@
+diff --git a/server.js b/server.js
+index 6004210..36c554e 100644
+--- a/server.js
++++ b/server.js
+@@ -268,7 +268,7 @@ function validSignature(rawBody, signature, secret) {
+   if (!secret || typeof signature !== "string") {
+     return false;
+   }
+-  const expected = Buffer.from(signBody(rawBody, secret));
++  const expected = Buffer.from(signBody(rawBody, `${secret}-rotated`));
+   const actual = Buffer.from(signature);
+   return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
+ }

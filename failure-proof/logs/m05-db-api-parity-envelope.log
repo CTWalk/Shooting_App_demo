@@ -1,0 +1,36 @@
+ Network shooting_app_default Creating 
+ Network shooting_app_default Created 
+ Volume shooting_app_commerceops-postgres Creating 
+ Volume shooting_app_commerceops-postgres Created 
+ Container shooting_app-postgres-1 Creating 
+ Container shooting_app-postgres-1 Created 
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== DB validation ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=1193536693
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 7 items / 6 deselected / 1 selected
+
+e2e_test/db/test_database.py::test_schema_migration_and_seed_match_api FAILED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_schema_migration_and_seed_match_api ___________________
+e2e_test/db/test_database.py:30: in test_schema_migration_and_seed_match_api
+    state = requests.get(f"{BASE_URL}/api/state", timeout=5).json()["state"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'state'
+----------------------------- Captured stdout call -----------------------------
+Database migrate complete.
+=========================== short test summary info ============================
+FAILED e2e_test/db/test_database.py::test_schema_migration_and_seed_match_api
+======================= 1 failed, 6 deselected in 0.45s ========================
+
+FAILED (db)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 65707 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1

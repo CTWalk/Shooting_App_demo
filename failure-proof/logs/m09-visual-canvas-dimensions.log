@@ -1,0 +1,23 @@
+ Container shooting_app-postgres-1 Starting 
+ Container shooting_app-postgres-1 Started 
+== Scope 4: OpenCV ==
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.1.1, pluggy-1.6.0 -- [source-repo]/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=3224308654
+rootdir: [source-repo]/e2e_test
+configfile: pytest.ini
+plugins: anyio-4.14.0, randomly-4.1.0
+collecting ... collected 4 items
+
+e2e_test/visual_cv/test_canvas.py::test_seed_canvas_matches_baseline_and_blank_fails PASSED [ 25%]
+e2e_test/visual_cv/test_canvas.py::test_capture_is_fixed_size PASSED     [ 50%]
+e2e_test/visual_cv/test_canvas.py::test_refund_marker_count_matches_report PASSED [ 75%]
+e2e_test/visual_cv/test_canvas.py::test_paid_and_failed_bars_match_backend PASSED [100%]
+
+============================== 4 passed in 3.27s ===============================
+
+PASSED (visual)
+ Container shooting_app-postgres-1 Stopping 
+ Container shooting_app-postgres-1 Stopped 
+e2e_test/run-all.sh: line 23: 70657 Terminated: 15          env PORT=4173 $1 node server.js > /tmp/commerceops-app.log 2>&1
