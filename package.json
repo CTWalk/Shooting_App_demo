@@ -11,8 +11,6 @@
     "db:down": "docker compose down",
     "db:migrate": "node db.js migrate",
     "db:reset": "node db.js reset",
-    "build:android": "npm run build && node scripts/set-api-base.mjs http://10.0.2.2:4173/api && cap sync android && cd android && ./gradlew assembleDebug",
-    "sync:ios": "npm run build && node scripts/set-api-base.mjs http://localhost:4173/api && cap sync ios",
     "pretest:e2e": "npm run build",
     "test:e2e": "playwright test --config=e2e_test/playwright.config.ts",
     "test:e2e:report": "playwright show-report playwright-report/html",
@@ -38,13 +36,8 @@
     "@angular-devkit/build-angular": "^21.0.0",
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
-    "@capacitor/android": "6.2.1",
-    "@capacitor/cli": "6.2.1",
-    "@capacitor/core": "6.2.1",
-    "@capacitor/ios": "6.2.1",
     "@playwright/test": "1.60.0",
     "@stoplight/spectral-cli": "6.16.0",
-    "appium": "2.19.0",
     "typescript": "~5.9.3"
   },
   "engines": {

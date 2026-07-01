@@ -7,8 +7,7 @@ export function summary(env = process.env) {
     ["API", env.API_RESULT],
     ["Webhooks", env.WEBHOOKS_RESULT],
     ["Notify", env.NOTIFY_RESULT],
-    ["Visual CV", env.VISUAL_RESULT],
-    ["Appium", env.APPIUM_RESULT || "skipped"]
+    ["Visual CV", env.VISUAL_RESULT]
   ];
   const icon = results.every(([, result]) => ["success", "skipped"].includes(result)) ? "✅" : "❌";
   const runUrl = `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`;
@@ -16,7 +15,7 @@ export function summary(env = process.env) {
     `${icon} CommerceOps multi-surface test run`,
     ...results.map(([name, result]) => `• ${name}: ${result}`),
     `Run and artifacts: ${runUrl}`,
-    "Artifacts: visual-cv-evidence, playwright-artifacts, appium-artifacts"
+    "Artifacts: visual-cv-evidence, playwright-artifacts"
   ].join("\n");
 }
 

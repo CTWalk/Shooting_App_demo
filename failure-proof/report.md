@@ -24,7 +24,6 @@ The intentionally broken commits used to generate this evidence are not included
 | Playwright web | 17 / 17 |
 | Total host-runnable cases | 68 / 68 |
 
-Mobile/Appium tests were not included because they are environment-gated and not host-runnable in the default local test flow.
 
 ## Mutants
 

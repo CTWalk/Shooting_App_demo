@@ -30,5 +30,3 @@ Do not apply mutation patches directly on `main`.
 | Notify pytest | 4 / 4 |
 | Playwright web | 17 / 17 |
 | Total host-runnable cases | 68 / 68 |
-
-Mobile/Appium tests are environment-gated and are not part of the default host-runnable gate.

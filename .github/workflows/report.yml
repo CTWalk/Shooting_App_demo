@@ -2,11 +2,6 @@ name: Multi-surface report
 
 on:
   workflow_dispatch:
-    inputs:
-      run_appium:
-        description: Include the Android Appium job
-        type: boolean
-        default: false
 
 jobs:
   api:
@@ -17,13 +12,9 @@ jobs:
     uses: ./.github/workflows/notify.yml
   visual:
     uses: ./.github/workflows/visual_cv.yml
-  appium:
-    if: inputs.run_appium
-    uses: ./.github/workflows/appium.yml
-
   report:
     if: always()
-    needs: [api, webhooks, notify, visual, appium]
+    needs: [api, webhooks, notify, visual]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +27,6 @@ jobs:
           WEBHOOKS_RESULT: ${{ needs.webhooks.result }}
           NOTIFY_RESULT: ${{ needs.notify.result }}
           VISUAL_RESULT: ${{ needs.visual.result }}
-          APPIUM_RESULT: ${{ needs.appium.result }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}

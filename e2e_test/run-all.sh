@@ -5,8 +5,6 @@
 #   bash e2e_test/run-all.sh [api|db|visual|web|webhooks|notify|smoke|all]
 #
 # Default target is "all". Usually invoked via the Makefile (make api, make all).
-# Mobile (Scope 1) is intentionally excluded — it needs an emulator + Appium
-# server (see: make mobile RUN_APPIUM=1).
 set -u
 
 APP_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

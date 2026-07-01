@@ -27,7 +27,6 @@ The local orchestrator starts PostgreSQL-backed app services and required local 
 | `visual_cv/` | Canvas image checks with OpenCV |
 | `webhooks/` | Inbound and outbound webhook checks |
 | `notify/` | Notification receiver and fan-out checks |
-| `mobile/` | Optional Appium hybrid-device checks |
 | `tools/` | Local webhook and chat doubles |
 
 See [`TEST-STRATEGY.md`](TEST-STRATEGY.md) for the project-wide testing strategy.

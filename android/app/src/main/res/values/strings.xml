@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">CommerceOps</string>
-    <string name="title_activity_main">CommerceOps</string>
-    <string name="package_name">com.tpisoftware.commerceops</string>
-    <string name="custom_url_scheme">com.tpisoftware.commerceops</string>
-</resources>

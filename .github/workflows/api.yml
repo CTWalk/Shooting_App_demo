@@ -29,13 +29,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: e2e_test/requirements-test.txt
-      - run: npm ci
+      - run: npm install --no-package-lock
       - run: python -m pip install -r e2e_test/requirements-test.txt
       - run: npx spectral lint openapi.yaml
       - run: npm run build
